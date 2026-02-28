@@ -1,0 +1,28 @@
+<section>
+    <div class="container">
+        <h1>New Movies/Upcoming Moives</h1>
+        <div class="col">
+            <div class="row-card">
+                 @for (moviesItem of upComingListMovies; track $index; let i = $index) {
+                    <div class="card " [routerLink]="['/moviesDetails',moviesItem.id,moviesItem.title | removeTitleSpace:' ':'-']">
+                        <div class="movies-list">
+                            <div class="movies-list-img">
+                                <h6 class="index-h6" [ngClass]="{'active': i%2==0}">#{{i+1}}</h6>
+                                <img [src]="moviesItem.poster_path?'https://image.tmdb.org/t/p/w500' + moviesItem.poster_path : './assest/no-images.png'" alt="{{moviesItem.title}}" title="{{moviesItem.title}}" loading="lazy">
+                                <h6>{{moviesItem.vote_average | number : '1.0-0'}}/10 <img src="./assest/icons8-star.gif" class=" img-fluid"></h6>
+                            </div>
+                            <div class="movies-list-details">
+                                <div class="movies-date-lang">
+                                    <h6>Year: {{moviesItem.release_date | date:'yyyy'}} </h6>
+                                    <h6>Lang: {{moviesItem.original_language | uppercase}} </h6>
+                                    <h6>Popular: {{moviesItem.popularity | number:'1.0-0'}} </h6>
+                                </div>
+                                <p> {{moviesItem.overview | limitPipeDescription:150:'...'}}</p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>

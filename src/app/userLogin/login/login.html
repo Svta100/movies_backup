@@ -1,0 +1,53 @@
+<section class="login-users">
+    <div class="container">
+        <div class="col">
+            <div class="login-container">
+                <form [formGroup]="loginData" (ngSubmit)="loginSubmitForm(loginData)">
+                    <div class="col">
+                        <div class="row">
+                            <div class="col-12">
+                                <label>Email Address*</label>
+                                <input type="email" class="form-control" formControlName="user">
+                                @if(loginData.controls['user'].touched && !loginData.controls['user'].valid ){
+                                   @if (loginData.controls['user'].errors?.['required']) {
+                                        <p class="plantext">Enter your email address</p>
+                                    }
+
+                                    @if (loginData.controls['user'].errors?.['email']) {
+                                        <p class="plantext">Enter a valid email address</p>
+                                    }
+                                }
+                            </div>
+                            <div class="col-12 position-relative">
+                                 <label>Password*</label>
+                                 <input [type]="showPassword? 'text' : 'password'" class="form-control" formControlName="password">
+                                 @if(loginData.controls['password'].touched && !loginData.controls['password'].valid ){
+                                   <p class="plantext">  Enter Your Password </p>
+                                }
+                                 <img class="show-password" (click)="togglePassword()" [src]="showPassword? './assest/hide.png':'./assest/eye.png'">
+                                
+                            </div>
+                            <div class="col-12">
+                                <button class="btn btn-dark w-100" [disabled]="loginData.invalid">Sign In</button>
+                            </div>
+                            <div class="col">
+                                @if(loginStatus === 'success') {
+                                    <div class="alert alert-success" role="alert">Login successful</div>
+                                }
+                                @if(loginStatus === 'error') {
+                                    <div class="alert alert-danger" role="alert">Invalid credentials go to Register tab</div>
+                                }
+                            </div>
+                            <div class="col-12">
+                                <p>
+                                    By creating an account you agree to Noxe's our 
+                                    terms and conditions and privacy policy.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>

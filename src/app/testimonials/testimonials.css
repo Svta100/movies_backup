@@ -1,0 +1,89 @@
+img{
+    max-width: 140px;
+    height: 140px;
+    margin-bottom: 23px;
+}
+.slider-card{
+    text-align: center;
+}
+.slider-card h5{
+    font-size: 1.063rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+.slider-card p{
+    font-size: 14px;
+    letter-spacing: 0.35px;
+    line-height: 1.4;
+    color: #111111;
+    width: 900px;
+    margin: auto;
+    max-width: 100%;
+}
+.carousel-indicators [data-bs-target] {
+    box-sizing: content-box;
+    flex: 0 1 auto;
+    width: 7px;
+    height: 7px;
+    padding: 0;
+    margin-right: 3px;
+    margin-left: 3px;
+    text-indent: -999px;
+    cursor: pointer;
+    background-color: #000;
+    background-clip: padding-box;
+    border: 0;
+    border-top: 0px solid transparent;
+    border-bottom: 0px solid transparent;
+    opacity: .5;
+    transition: opacity .6s ease;
+    border-radius: 4px;
+}
+.carousel-indicators {
+    bottom: -55px;
+}
+.carousel-indicators .active{
+    width: 30px;
+    opacity: 1;
+}
+.content-sldier h6{
+    font-size: 14px;
+    opacity: .6;
+    font-weight: 500;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    color: #111;
+    text-align: center;
+}
+.content-sldier h2{
+    font-size: 36px;
+    font-weight: 600;
+    width: 861px;
+    text-align: center;
+    max-width: 100%;
+    margin: auto;
+    margin-bottom: 36px;
+    color: #111;
+    line-height: normal;
+}
+@media only screen and (max-width:600px) {
+    .testimonilats-section{
+        padding: 40px 18px;
+    }
+    .content-sldier h2{
+        font-size: 22px;
+        font-weight: 600;
+        width: 861px;
+        text-align: center;
+        max-width: 100%;
+        margin: auto;
+        margin-bottom: 36px;
+        color: #111;
+        line-height: normal;
+    }
+    .testimonilats-section{
+        margin-bottom: 23px;
+    }
+}

@@ -1,0 +1,44 @@
+<section class="movies-list-title">
+    <div class="container">
+        <div class="col">
+            <h6>Most Popular  Tv Series</h6>
+            <h1>Tv Series Listing</h1>
+        </div>
+    </div>
+</section>
+<section class="movieslist-catd tv-show-section">
+    <div class="container">
+       <div class="col">
+            <div class="row align-items-center">
+                <div class="col">
+                    <h1>Discover Our Series</h1>
+                </div>
+                <div class="col">
+                    <input type="text" class="form-control" #tvValue appUrlsDirective (keyup)="searchTvSeries(tvValue.value)" placeholder="Search Tv Series/Show">
+                </div>
+            </div>
+       </div>
+        <div class="col">
+            <div class="card-row">
+                @for (listTvShowItem of listAllShowTvSeries; track $index) {
+                    <div class="card" [routerLink]="['/tvSeriesDetails',listTvShowItem.id]">
+                        <div class="movies-list">
+                            <div class="movies-list-img">
+                                <img [src]="listTvShowItem.poster_path?'https://image.tmdb.org/t/p/w500' + listTvShowItem.poster_path : './assest/title-poster-5-600x885.jpg.jpeg'" alt="{{listTvShowItem.title}}" title="{{listTvShowItem.title}}" loading="lazy">
+                                <h6>{{listTvShowItem.vote_average | number : '1.0-0'}}/10 <img src="./assest/icons8-star.gif" class=" img-fluid"></h6>
+                            </div>
+                            <div class="movies-list-details tv-list-details">
+                                <div class="movies-date-lang">
+                                    <h6>Year: {{listTvShowItem.first_air_date | date:'yyyy'}} </h6>
+                                    <h6>Lang: {{listTvShowItem.original_language | uppercase}} </h6>
+                                    <h6>Popular: {{listTvShowItem.popularity}} </h6>
+                                </div>
+                                <p> {{listTvShowItem.overview}}</p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>

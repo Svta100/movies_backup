@@ -1,0 +1,48 @@
+<section class="pepole-list-title">
+    <div class="container">
+        <div class="col">
+            <h6>Noxe Blog Studio</h6>
+            <h1>People List</h1>
+        </div>
+    </div>
+</section>
+<section class="people-list">
+    <div class="container">
+        <div class="col">
+            <div class="filter-lsit">
+                <div class="filter-input">
+                    <h2>Find People</h2>
+                    <input type="text" appUrlsDirective class="form-control" placeholder="People Search..." (keyup)="searchPeople($event)">
+                </div>
+            </div>
+            <div class="row-card">
+                @for (listItem of peoplelist; track $index) {
+                    <div class="card" [routerLink]="['/people-details', listItem.id,listItem.name | removeTitleSpace:' ':'-']">
+                        <h6 class="numid">{{$index+1}}</h6>
+                        <img [src]="listItem.profile_path? 'https://image.tmdb.org/t/p/w300'+ listItem.profile_path:'./assest/no-images.png'" class="img-fluid people-img">
+                        <div class="card-datails">
+                            <div class="gender-department">
+                                @if (listItem.gender == 1) {
+                                    <h6>Gender:<p>Female</p></h6>
+                                }
+                                @else {
+                                   <h6>Gender:<p>Male</p></h6>
+                                }
+                                <h6>Popularity: <p>{{listItem.popularity | number:'1.2-2'}}</p></h6>
+                            </div>
+                            <div class="peoname">
+                                <h5>{{listItem.name}}</h5>
+                                <h6><p>{{listItem.known_for_department}}</p></h6>
+                            </div>
+                        </div>
+                    </div>
+                }
+                @empty {
+                    <div class="alert" role="alert">
+                        <p class="text-light">Loading.....</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>

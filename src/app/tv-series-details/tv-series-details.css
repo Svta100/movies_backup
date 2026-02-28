@@ -1,0 +1,527 @@
+.tv-detailks-page::after{
+    content: "";
+    background: rgba(0, 0, 0, 0.65);
+    background-color: rgba(0, 0, 0, 0.65);
+    position: absolute;
+    left: 0px;
+    right: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+.tv-details-main{
+    padding: 40px 0px 0px 40px;
+}
+.main-details-name h5{
+    margin-bottom: 17px;
+    font-size: 24px;
+    font-weight: 700;
+    color: #fff;
+}
+.main-details-name h2{
+    font-size: 62px;
+    line-height: 1.1;
+    color: #fff;
+    font-weight: 700;
+    margin: 12px 0px;
+}
+.main-details-name p{
+    color: #fff;
+    font-weight: 400;
+    font-size: 14px;
+    text-rendering: geometricPrecision;
+    opacity: .8;
+}
+.main-details-name h6{
+    margin-bottom: 17px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #fff;
+    opacity: 0.7;
+}
+.tv-name-details{
+    position: absolute;
+    width: 100%;
+    bottom: -7rem;
+    z-index: 1;
+    left: 0px;
+    right: 0px;
+}
+.tv-details-main ul{
+    padding-left: 0px;
+    margin-bottom: 0px;
+    display: flex;
+    gap: 10px;
+    list-style: none;
+
+}
+.tv-details-main ul li{
+    position: relative;
+}
+.tv-details-main ul li::after{
+    content: "";
+    background: #fff;
+    height: 14px;
+    width: 1px;
+    position: absolute;
+    top: 0px;
+    left: -9px;
+    bottom: 0px;
+    opacity: .5;
+ 
+}
+.tv-details-main ul li p{
+    margin-bottom: 0px;
+    font-size: 12px;
+    color: #fff;
+    font-weight: 400;
+    opacity: .8;
+    line-height: normal;
+    margin-top: 0px;
+}
+.tv-detailks-page .tv-details-main li:first-child::after{
+    display: none;
+}
+.tv-details-main .btn{
+    border: 1px solid #fff;
+    color: #000;
+    width: 100px;
+    height: 44px;
+    margin-top: 20px;
+    border-radius: 0px;
+    background: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.tv-seasons .card{
+    border: 0px;
+    border-radius: 6px;
+    background: #fff;
+    overflow: hidden;
+    position: relative;
+    /* border: 1px solid #0000002e;
+    padding: 10px; */
+}
+.seaseon-card img{
+    height: 240px;
+    width: 100%;
+    margin: auto;
+    border-radius: 5px;
+}
+.gt-subtitle{
+    display: block;
+    opacity: .6;
+    font-size: 13px;
+    color: #111;
+    margin-bottom: 10px;
+    margin-top: 10px;
+    text-align: center;
+}
+.gt-name{
+    font-weight: 600;
+    display: block;
+    white-space: nowrap;
+    color: #111;
+    font-size: 14px;
+    margin-bottom: 0px;
+    text-align: center;
+}
+.seaseon-card p{
+    position: absolute;
+    padding: 7px;
+    font-size: 12px;
+    color: #111;
+    font-weight: 400;
+    background: #fff;
+}
+.tv-seasons{
+    margin-top: 6rem;
+}
+.tv-seasons h1{
+    font-size: 37px;
+    font-weight: 600;
+    color: #000;
+    opacity: .7;
+}
+.seaseon-card h6{
+    position: absolute;
+    right: 0px;
+    top: 0px;
+    padding: 9px;
+    font-size: 12px;
+    color: #111;
+    font-weight: 400;
+    background: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.seaseon-card h6 img{
+    width: 15px;
+    height: 15px;
+    margin-left: 5px;
+    object-fit: cover;
+}
+.production-list{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 19px;
+}
+.production-list .seaseon-card img{
+    height: 105px;
+    width: 100px;
+    margin: auto;
+    border-radius: 0px;
+    object-fit: scale-down;
+    display: block;
+}
+.production-list .card{
+     padding: 11px;
+}
+.tv-seasons h1{
+    font-size: 37px;
+    font-weight: 600;
+    color: #000;
+    opacity: .7;
+    margin-bottom: 16px;
+}
+.production h1{
+    font-size: 37px;
+    font-weight: 600;
+    color: #000;
+    opacity: .7;
+    line-height: normal;
+}
+.production{
+    padding: 0px 0px;
+}
+.getsimilar, .getRecommanded{
+    background: #111;
+    padding: 3rem 0 2rem;
+}
+.getsimilar h1, .getRecommanded h1{
+    color: #fff;
+    margin-bottom: 24px;
+}
+.getsimilar .card img, .getRecommanded .card img{
+    height: 320px;
+    width: 100%;
+    margin: auto;
+    border-radius: 0px;
+}
+.getsimilar .card  h6 img{
+    height: 15px;
+    width: 15px;
+}
+.getRecommanded .card  h6 img{
+    height: 15px;
+    width: 15px;
+}
+.getsimilar .card, .getRecommanded .card{
+    border-radius: 0px;
+    border: 0px;   
+}
+.getsimilar .card{
+    background: transparent;
+}
+.getRecommanded .card{
+    background: transparent;
+}
+.getsimilar .card .gt-subtitle{
+    color: #fff;
+}
+.getRecommanded .card .gt-subtitle{
+    color: #fff;
+}
+.getsimilar .card .gt-name{
+    color: #fff;
+}
+.getRecommanded .card .gt-name{
+    color: #fff;
+}
+.getsimilar{
+    margin-top: 3rem;
+}
+.cast-screen{
+    padding: 0px 0px 40px;
+}
+.cast-screen h1{
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    margin-top: 40px;
+    color: #000;
+}
+.cast-img{
+    padding-bottom: 20px;
+}
+@media  screen and (min-width: 700px) and (max-width: 890px) {
+    .img-details img{
+        height: 206px;
+        filter: drop-shadow(2px 2px 6px #fff);
+        border-radius: 10px;
+    }
+    .tv-details-main {
+        padding: 40px 0px 0px 0px;
+    }
+    .tv-details-main ul {
+        padding-left: 0px;
+        margin-bottom: 0px;
+        display: flex;
+        gap: 10px;
+        list-style: none;
+        flex-wrap: wrap;
+    }
+    .main-details-name h2 {
+        font-size: 42px;
+        line-height: 1.1;
+        color: #fff;
+        font-weight: 700;
+        margin: 12px 0px;
+    }
+    .tv-name-details {
+        position: absolute;
+        width: 100%;
+        bottom: 3rem;
+        z-index: 1;
+        left: 0px;
+        right: 0px;
+    }
+    .btn-warp{
+        display: flex;
+        gap: 26px;
+    }
+    .tv-seasons{
+        margin-top: -2rem;
+    }
+    .getsimilar .card img, .getRecommanded .card img {
+        height: 235px;
+        width: 100%;
+        margin: auto;
+        border-radius: 0px;
+    }
+}
+@media  screen and (min-width: 900px) and (max-width: 1000px) {
+    .main-details-name h2 {
+        font-size: 42px;
+        line-height: 1.1;
+        color: #fff;
+        font-weight: 700;
+        margin: 12px 0px;
+    }
+    .tv-name-details {
+        position: absolute;
+        width: 100%;
+        bottom: 3rem;
+        z-index: 1;
+        left: 0px;
+        right: 0px;
+    }
+    .btn-warp{
+        display: flex;
+        gap: 26px;
+    }
+    .tv-seasons{
+        margin-top: -2rem;
+    }
+}
+@media  screen and (min-width: 1100px) and (max-width: 1190px) {
+    .tv-name-details {
+        position: absolute;
+        width: 100%;
+        bottom: 4rem;
+        z-index: 1;
+        left: 0px;
+        right: 0px;
+    }
+    .main-details-name h2 {
+       font-size: 42px;
+    }
+    .btn-warp{
+        display: flex;
+        gap: 15px;
+    }
+    .tv-details-main ul{
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+    .tv-seasons {
+        margin-top: 0rem;
+    }
+    .seaseon-card img{
+        height: 200px;
+    }
+    .getsimilar .card img, .getRecommanded .card img {
+        height: 264px;
+        width: 100%;
+        margin: auto;
+        border-radius: 0px;
+    }
+
+}
+@media  screen and (min-width: 1200px) and (max-width: 1390px) {
+    .tv-name-details {
+        position: absolute;
+        width: 100%;
+        bottom: 4rem;
+        z-index: 1;
+        left: 0px;
+        right: 0px;
+    }
+    .main-details-name h2 {
+       font-size: 42px;
+    }
+    .btn-warp{
+        display: flex;
+        gap: 15px;
+    }
+    .tv-details-main ul{
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+    .tv-seasons {
+        margin-top: 0rem;
+    }
+    .seaseon-card img{
+        height: 200px;
+    }
+    .getsimilar .card img, .getRecommanded .card img {
+        height: 264px;
+        width: 100%;
+        margin: auto;
+        border-radius: 0px;
+    }
+
+}
+@media  screen and (min-width: 1400px) and (max-width: 1490px) {
+    .tv-name-details {
+        position: absolute;
+        width: 100%;
+        bottom: 4rem;
+        z-index: 1;
+        left: 0px;
+        right: 0px;
+    }
+    .main-details-name h2 {
+       font-size: 42px;
+    }
+    .btn-warp{
+        display: flex;
+        gap: 15px;
+    }
+    .tv-details-main ul{
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+    .tv-seasons {
+        margin-top: 0rem;
+    }
+    .seaseon-card img{
+        height: 250px;
+    }
+    .getsimilar .card img, .getRecommanded .card img {
+        height: 336px;
+        width: 100%;
+        margin: auto;
+        border-radius: 0px;
+    }
+    .img-details img{
+        height: 500px;
+        filter: drop-shadow( 2px 4px 6px #fff);
+        border-radius: 10px;
+    }
+
+}
+@media only screen and (max-width:600px){
+    .tv-detailks-page {
+        position: relative;
+        height: 770px;
+        padding: 0px;
+    }
+    .tv-name-details{
+        position: relative;
+    }
+    .tv-details-main{
+        padding: 40px 0px 0px 6px;
+    }
+    .tv-details-main ul {
+        padding-left: 0px;
+        margin-bottom: 0px;
+        display: flex;
+        gap: 16px;
+        list-style: none;
+        flex-wrap: wrap;
+    }
+    .main-details-name h2 {
+        font-size: 30px;
+        line-height: 1.1;
+        color: #fff;
+        font-weight: 700;
+        margin: 12px 0px;
+    }
+    .production h1{
+        font-size: 26px;
+        font-weight: 600;
+        color: #000;
+        opacity: .7;
+        line-height: normal;
+        margin-bottom: 12px;
+    }
+    .img-details img{
+        height: 200px;
+        filter: drop-shadow(0px 1px 5px #fff);
+        border-radius: 8px;
+    }
+    .btn-warp{
+        display: flex;
+        gap: 19px;
+    }
+    .tv-seasons{
+        margin-top: -2rem;
+    }
+    .tv-seasons h1{
+       font-size: 28px;
+    }
+    .production h1{
+        font-size: 26px;
+        font-weight: 600;
+        color: #111;
+        opacity: .7;
+        line-height: normal;
+        margin-bottom: 24px;
+    }
+    .production .getsimilar h1{
+        color: #fff;
+    }
+    .production .getRecommanded h1{
+        color: #fff;
+    }
+    .getsimilar .card img, .getRecommanded .card img {
+        height: 230px;
+        width: 100%;
+        margin: auto;
+        border-radius: 0px;
+    }
+    .getsimilar, .getRecommanded{
+        background: #111;
+        padding: 2rem 10px 2rem;
+    }
+    .cast-screen{
+        padding: 40px 0px;
+    }
+    .cast-screen h1{
+        font-size: 30px;
+        font-weight: 700;
+        margin-bottom: 24px;
+        margin-top: 22px;
+        color: #000;
+    }
+    .cast-screen{
+        padding: 25px 0px 40px;
+    }
+}

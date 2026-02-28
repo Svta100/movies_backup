@@ -1,0 +1,71 @@
+<header class="fixed-top" [class.scrolled]="scrolled">
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="./assest/noxe_Logo_75df01f404.svg" alt="" class="img-fluid">
+            </a>
+            <button #toggleBtn class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+            </button>
+            <div #menu class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav m-auto">
+                    <li class="nav-item">
+                       <a class="nav-link" (click)="closeByLink()" routerLink="moviesList" routerLinkActive="active">Movies</a>
+                    </li>
+                    <li class="nav-item">
+                       <a class="nav-link" (click)="closeByLink()" routerLink="newMovies" routerLinkActive="active">New/Upcoming</a>
+                    </li>
+                    <li class="nav-item">
+                    <a class="nav-link" (click)="closeByLink()" routerLink="tvShow" routerLinkActive="active">TV Shows</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" (click)="closeByLink()" routerLink="tvSeries" routerLinkActive="active">Tv Series</a>
+                    </li>
+                     <li class="nav-item">
+                       <a class="nav-link"  (click)="closeByLink()" routerLink="peoplelist" routerLinkActive="active" >Peoples List</a>
+                    </li>
+                    <li class="nav-item">
+                    <a class="nav-link" (click)="closeByLink()" routerLink="contactus" routerLinkActive="active" >Contact Us</a>
+                    </li>
+                </ul>
+                <div class="menu-right">
+                    <ul>
+                        <!-- <li routerLink="user/login" (click)="closeByLink()"><img src="./assest/icons8-user.svg" alt="" class="img-fluid"></li> -->
+                        @if (!auth) {
+                             <li routerLink="user/login" (click)="closeByLink()"><img src="./assest/icons8-user.svg" alt="" class="img-fluid"></li>
+                        }
+                        @else {
+                           <li routerLink="home" (click)="closeByLink()"><img src="./assest/icons8-logout-100.png" alt="" class="img-fluid"></li>
+                        }
+                        <li><img src="./assest/icons8-facebook-logo.svg" alt="" class="img-fluid"></li>
+                        <li><img src="./assest/icons8-instagram-logo.svg" alt="" class="img-fluid"></li>
+                        <li><img src="./assest/icons8-linkedin-logo.svg" alt="" class="img-fluid"></li>
+                        <li><img src="./assest/icons8-whatsapp-logo.svg" alt="" class="img-fluid"></li>
+                    </ul>
+                   
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<div class="site-navbar">
+    <ul>
+        <li ><img routerLink="moviesList" src="./assest/icons8-search-100.png"> <a>Search</a></li>
+        <li><img routerLink="home" src="./assest/icons8-home-100.png"> <a>Home</a></li>
+        <li><img routerLink="tvSeries" src="./assest/icons8-tv-100.png"><a>Tv Series</a></li>
+        <li><img routerLink="moviesList" src="./assest/icons8-movies-100.png"> <a >Movies</a></li>
+        <li><img routerLink="tvShow" src="./assest/icons8-tv-100.png"><a >TV Shows</a></li>
+        <li><img routerLink="contactus" src="./assest/icons8-contacts-100.png"><a>Contact Us</a></li>
+        @if (!auth) {
+           <li><img routerLink="user/login" src="./assest/icons8-user-100.png"><a >Login</a></li>
+        }
+        @else {
+           <li><img  src="./assest/icons8-logout-100.png"><a >LogOut</a></li>
+}
+    </ul>
+</div>
+
+
+
+<router-outlet></router-outlet>

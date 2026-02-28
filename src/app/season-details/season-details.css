@@ -1,0 +1,226 @@
+.season-posterdetails{
+    background: #000;
+    padding: 7rem 0 0;
+}
+.season-networkinfo{
+    border-radius: 10px;
+    background: #fff;
+    padding: 13px;
+    width: fit-content;
+    text-align: center;
+    margin-top: 24px;
+}
+.seasonDetails h2{
+    font-size: 46px;
+    font-weight: 600;
+    color: gold;
+    opacity: .8;
+    margin-bottom: 24px;
+}
+.seasonDetails strong{
+    font-size: 16px;
+    color: #fff;
+    opacity: .8;
+    font-weight: 500;
+}
+.seasonDetails p{
+    font-size: 14px;
+    color: #fff;
+    opacity: .8;
+    line-height: 1.6rem;
+    margin-bottom: 0px;
+}
+.season-networkinfo img{
+    width: 106px;
+    margin-bottom: 10px;
+}
+.season-networkinfo h5{
+    font-size: 14px;
+    text-align: center;
+    font-weight: 600;
+    color: #000;
+    opacity: .5;
+    margin-bottom: 5px;
+}
+.season-networkinfo h6{
+    font-size: 12px;
+    text-align: center;
+    font-weight: 400;
+    color: #111;
+    opacity: .5;
+    margin-bottom: 0px;
+}
+.episode-list strong{
+    font-size: 12px;
+    color: #000;
+    opacity: .8;
+    font-weight: 600;
+}
+.episode-list p{
+    font-size: 12px;
+    color: #000;
+    opacity: .8;
+    font-weight: 300;
+    margin-bottom: 0px;
+}
+.episode-list{
+    display: flex;
+    justify-content:flex-start;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.overviesp strong{
+    font-size: 15px;
+    color: #000;
+    opacity: .9;
+    font-weight: 600;
+    margin-top: 15px;
+}
+.overviesp p{
+    font-size: 12px;
+    color: #111;
+    font-weight: 300;
+    margin-bottom: 0px;
+    width: 600px;
+    max-width: 100%;
+}
+.card-episode-details h2{
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 45px;
+    color: #000;
+    opacity: .8;
+    margin-bottom: 15px;
+}
+.card-episode{
+    padding: 15px;
+    margin-bottom: 24px;
+}
+.card-of-main-member .card{
+    width: 210px;
+}
+.card-title{
+    font-size: 16px;
+    color: #111;
+    font-weight: 600;
+    line-height: normal;
+    text-align: center;
+}
+.card-title-sub{
+    font-size: 12px;
+    color: #000;
+    font-weight: 500;
+    line-height: normal;
+    text-align: center;
+    opacity: .6;
+}
+.card-of-main-member{
+    margin-top: 0px;
+}
+.card-of-main-member .card-body{
+    padding: 10px 10px 10px;
+}
+.season-episodes{
+    background: #CBB38B;
+}
+@media screen and (min-width:300px) and (max-width:600px) {
+    .card-of-main-member .card {
+        width: 155px;
+    }
+    .card-title{
+       font-size: 14px;
+    }
+    .card-episode-details h2{
+        font-size: 26px;
+        margin-bottom: 10px;
+    }
+    .card-img-top{
+        height: 190px;
+    }
+    .card-of-main-member {
+        margin-top: 20px;
+    }
+    .season-posterdetails{
+        background: #000;
+        padding: 5rem 11px 32px;
+    }
+    .season-episodes{
+        padding: 40px 0px;
+        background: #111;
+    }
+    .gt-sectiontitle{
+        font-size: 24px;
+        font-weight: 600;
+        margin-bottom: 19px;
+        color: #fff;
+    }
+    .card-of-main-member h2{
+        font-size: 24px;
+        font-weight: 600;
+        margin-bottom: 19px;
+        
+    }
+}
+@media screen and (min-width:700px) and (max-width:899px) {
+    .card-of-main-member .card {
+        width: 210px;
+    }
+    .card-title{
+       font-size: 14px;
+    }
+    .card-episode-details h2{
+        font-size: 26px;
+        margin-bottom: 10px;
+    }
+    .card-img-top{
+        height: 270px;
+    }
+    .card-of-main-member {
+        margin-top: 20px;
+    }
+}
+@media screen and (min-width:900px) and (max-width:999px) {
+    .card-of-main-member .card {
+        width: 167px;
+    }
+    .card-title{
+       font-size: 14px;
+    }
+    .card-episode-details h2{
+        font-size: 26px;
+        margin-bottom: 10px;
+    }
+    .card-img-top{
+        height: 210px;
+    }
+}
+@media screen and (min-width:1000px) and (max-width:1099px) {
+    .card-of-main-member .card {
+        width: 167px;
+    }
+    .card-title{
+       font-size: 14px;
+    }
+    .card-episode-details h2{
+        font-size: 26px;
+        margin-bottom: 10px;
+    }
+    .card-img-top{
+        height: 210px;
+    }
+}
+@media screen and (min-width:1100px) and (max-width:1199px) {
+    .card-of-main-member .card {
+        width: 167px;
+    }
+    .card-title{
+       font-size: 14px;
+    }
+    .card-episode-details h2{
+        font-size: 26px;
+        margin-bottom: 10px;
+    }
+}

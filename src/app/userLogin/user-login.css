@@ -1,0 +1,94 @@
+ .login-main{
+    width: 100%;
+    max-width: 550px;
+    margin: 0 auto;
+ }
+ .login-table{
+    display: flex;
+    justify-content:center;
+    gap: 40px;
+    margin-bottom: 40px;
+ }
+ .login-table h3{
+    font-size: 44px;
+    font-weight: 700;
+    color: #111;
+    letter-spacing: 1px;
+    cursor: pointer;
+     opacity: .5;
+}
+.login-table h3:hover{
+    opacity: .5;
+}
+.login-table h3.active{
+    opacity: 1;
+}
+.navbar-nav li a{
+    color: #111 !important;
+}
+.scrolled .navbar-nav li a{
+    color: #fff !important;
+}
+.navbar-brand img{
+    filter: invert(1) !important;
+}
+.scrolled .navbar-brand img{
+    filter: none !important;
+}
+.menu-right ul img {
+    filter: invert(0) !important;
+}
+.scrolled .menu-right ul img {
+    filter: invert(1) !important;
+}
+.menu-right li:hover img{
+    filter: invert(0) !important;
+}
+.login-main p{
+    font-size: 14px;
+    font-weight: 400;
+    margin-bottom: 14px;
+    color: #111;
+    margin-top: 100px;
+}
+
+@media only screen and (max-width:450px){
+    .navbar-nav li a{
+      color: #FFF !important;
+    }
+    .scrolled .navbar-nav li a{
+        color: #fff !important;
+    }
+    .navbar-brand img{
+        filter: invert(0) !important;
+    }
+    .scrolled .navbar-brand img{
+        filter: none !important;
+    }
+    .menu-right ul img {
+        filter: invert(0) !important;
+    }
+    .scrolled .menu-right ul img {
+        filter: invert(1) !important;
+    }
+    .menu-right li:hover img{
+        filter: invert(0) !important;
+    }
+    .login-table {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        margin-bottom: 32px;
+        margin-top: 12px;
+    }
+    .login-main {
+        width: 100%;
+        max-width: 550px;
+        margin: 0 auto;
+        padding: 0px 14px;
+    }
+    .login-table h3 {
+       font-size: 36px;
+    }
+    
+}

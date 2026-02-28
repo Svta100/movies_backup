@@ -1,0 +1,16 @@
+
+<section class="login-main-section">
+    <div class="login-main">
+        <p class="text-center">Please log in or register to view all pages.</p>
+        <div class="login-table">
+            <h3  [class.active]="isActiveLogin" (click)="loginBtn()">Login</h3>
+            <h3 [class.active]="isActiveRegister" (click)="registerBtn()">Register</h3>
+        </div>
+        @if(islogin){
+            <app-login></app-login>
+        }
+        @else {
+            <app-register></app-register>
+        }
+    </div>
+</section>

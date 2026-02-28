@@ -1,0 +1,266 @@
+.people-details-title{
+    background: url(../../../public/assest/team-title-bar.webp);
+    padding: 80px 0px;
+    display: flex;
+    background-position: center center;
+    background-size: cover;
+    justify-content: center;
+    align-items: center;
+    height: 400px;
+    position: relative;
+    z-index: 1;
+
+}
+.people-details-title::after{
+    content: "";
+    background: rgba(0, 0, 0, 0.65);
+    background-color: rgba(0, 0, 0, 0.65);
+    position: absolute;
+    left: 0px;
+    right: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+.people-details-title h1{
+    font-size: 90px;
+    text-transform: uppercase;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    font-family: fantasy;
+    color: #fff;
+}
+.people-details-title h6{
+    text-align: center;
+    margin-bottom: 14px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #fff;
+    line-height: 40px;
+}
+.peopledetails-main h2{
+    font-weight: 700;
+    color: #000;
+    font-size: 45px;
+    line-height: normal;
+    margin-bottom: 20px;
+}
+
+.peopledetails-main  p {
+    font-weight: 400;
+    font-size: 14px;
+    color: #000;
+    margin-bottom: 3px;
+}
+.peopledetails-main p strong{
+    font-weight: 600;
+    font-size: 16px;
+    margin-bottom: 8px;
+    color: #000;
+    opacity: .8;
+}
+.peopledetails-main .bio-p{
+    margin-bottom: 30px;
+
+}
+.row-card{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+}
+
+
+.card{
+    width: 350px;
+    max-width: 100%;
+    /* margin: auto; */
+    border: 0px;
+    border-radius: 10px;
+    border: 1px solid #000;
+    margin-bottom: 20px;
+    overflow:hidden;
+    transition:0.4s;
+    position: relative;
+    z-index: 2;
+
+}
+
+.people-movie-credits-card h1{
+    font-size: 40px;
+    font-weight: 600;
+    text-align: center;
+    color: #fff;
+    margin-bottom: 23px;
+}
+.pepole-gallery h2{
+    font-size: 40px;
+    font-weight: 600;
+    text-align: center;
+    color: #000;
+    margin-bottom: 23px;
+    margin-top: 30px;
+}
+
+.swiper-horizontal .swiper-button-prev, .swiper-horizontal.swiper-rtl .swiper-button-next, .swiper-horizontal.swiper-rtl ~ .swiper-button-next, .swiper-horizontal ~ .swiper-button-prev {
+    background: #fff;
+    padding: 13px;
+}
+.card-body {
+    border-top: 1px solid #000;
+}
+.details-movies div{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.card-image img{
+    height: 450px;
+}
+.details-movies h6{
+    font-size: 14px;
+    font-weight: 600;
+}
+.details-movies h5{
+    font-size: 16px;
+    font-weight: 600;
+}
+.people-movie-credits-card .container-fluid{
+   max-width: 3000px;
+}
+.people-movie-credits-card{
+    background: #000;
+}
+.card:hover{
+  transform:translateY(-8px) scale(1.02);
+}
+
+/* Animated border layer */
+.card::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    background: linear-gradient(130deg, #ff004c73, #ffae0066, #00ff9954, #00aaff5c, #7d00ff30, #ff004c3d);
+    background-size: 400%;
+    border-radius: 20px;
+    z-index: -1;
+    animation: borderAnim 6s linear infinite;
+}
+
+.card::after {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    background: #ffffff38;
+    border-radius: 20px;
+    z-index: -1;
+}
+
+@keyframes borderAnim {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.people-details-info .btn{
+    font-size: 14px;
+    line-height: 28px;
+    width: 100px;
+    border-radius: 0px;
+    margin-top: 14px;
+    background: #111;
+    color: #fff;
+    border-radius: 6px;
+    transition: all .5s;
+}
+.people-details-info .btn:hover{
+    background: #fff;
+    color: #111;
+    border: 1px solid #111;
+}
+/* .people-details-info{
+    background-image: linear-gradient(to right, rgba(220.5, 199.5, 157.5, 1) calc((50vw - 170px) - 340px), rgba(220.5, 199.5, 157.5, 0.84) 50%, rgba(220.5, 199.5, 157.5, 0.84) 100%);
+} */
+@media screen and (min-width:900px) and (max-width:999px) {
+    .card {
+       width: 310px;
+    }
+}
+@media screen and (min-width:1000px) and (max-width:1100px) {
+    .card {
+       width: 325px;
+    }
+}
+@media screen and (min-width:1200px) and (max-width:1299px) {
+    .card {
+       width: 300px;
+    }
+}
+@media screen and (min-width:1300px) and (max-width:1399px) {
+    .card {
+       width: 305px;
+    }
+    .card-image img{ 
+     height: 340px;
+    }
+
+}
+@media screen and (min-width:1400px) and (max-width:1500px) {
+    .card {
+       width: 275px;
+    }
+    .card-image img{ 
+     height: 340px;
+    }
+    .details-movies h6 {
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+}
+@media screen and (min-width:300px) and (max-width:600px) {
+    .people-details-title h1{
+        font-size: 38px;
+    }
+    .people-details-title {
+        height: 420px;
+    }
+    .card-body {
+       display: none;
+    }
+    .card{
+        width: 160px;
+        margin-bottom: 14px;
+    }
+    .card-image img{
+        height: 220px;
+    }
+    .people-movie-credits-card{
+        padding: 30px 0;
+    }
+    .people-details-info{
+        padding: 20px 10px;
+    }
+    .people-details-info img{
+        width: 200px !important;
+        margin: auto;
+        display: block;
+        margin-bottom: 24px;
+    }
+    .peopledetails-main h2 {
+        font-weight: 700;
+        color: #000;
+        font-size: 30px;
+        line-height: normal;
+        margin-bottom: 3px;
+    }
+    .peopledetails-main p strong{
+        font-weight: 600;
+        font-size: 13px;
+        margin-bottom: 8px;
+        color: #000;
+        opacity: .8;
+    }
+
+}

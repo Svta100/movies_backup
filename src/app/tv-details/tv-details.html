@@ -1,0 +1,226 @@
+<section class="tv-detailks-page">
+        <img [src]="tvDetails.backdrop_path?'https://image.tmdb.org/t/p/w1280' + tvDetails.backdrop_path : './assest/404-error-page-svg-animation.gif'" alt="" class="bg-image img-fluid">
+        <div class="tv-name-details">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 col-md-12 col-sm-12 col-12">
+                        <div class="img-details">
+                          <img [src]="tvDetails.poster_path?'https://image.tmdb.org/t/p/w500' + tvDetails.poster_path : './assest/not_loaded_sample.gif'" alt="" class="img-fluid">
+                        </div>
+                    </div>
+                    <div class="col-lg-8 col-md-12 col-sm-12 col-12">
+                        <div class="tv-details-main">
+                           <div class="main-details-name">
+                             <h5>{{tvDetails.first_air_date | date:'yyyy'}}</h5>
+                             <ul>
+                                @for (genresItem of tvDetails.genres; track $index) {
+                                    <li>
+                                        <p>{{genresItem.name}}</p>
+                                    </li>
+                                }
+                            </ul>
+                                <h2>{{tvDetails.name}}</h2>
+                                <p>
+                                    {{tvDetails.overview}}
+                                </p>
+                                <h6>Tagline: {{tvDetails.tagline? tvDetails.tagline : "Not Found"}}</h6>
+                           </div>
+                           <div>
+                            <ul>
+                                <li><p>Type : {{tvDetails.type}}</p></li>
+                                <li><p>Vote Average : {{tvDetails.vote_average}}</p></li>
+                                <li><p>Vote Count : {{tvDetails.vote_count}}</p></li>
+                                <li><p>Number of Episodes : {{tvDetails.number_of_episodes}}</p></li>
+                                <li><p>Number of Seasons : {{tvDetails.number_of_seasons}}</p></li>
+                                <li><p>Popularity:  : {{tvDetails.popularity}}</p></li>
+                            </ul>
+                                <div class="btn-warp">
+                                    @if (tvDetails.homepage) {
+                                        <a class="btn" target="_blank"  [href]="tvDetails.homepage"> View </a>
+                                    }
+                                    <button class="btn" data-bs-toggle="modal" data-bs-target="#exampleModal"> Images </button>
+                                </div>
+                           </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+</section>
+<section class="tv-seasons">
+    <div class="container">
+        <h1>Season List</h1>
+        <div class="col">
+            <swiper-container navigation="false" autoplay-delay="1000" slides-per-view="4" speed="500" loop="true"
+                css-mode="false" [breakpoints]="swiperBreakpointsTv" mousewheel-force-to-axis="true">
+                @for (seasonsItem of tvDetails.seasons; track $index) {
+                    <swiper-slide lazy="true">
+                        <div class="card" [routerLink]="['/season-details', tvDetails.id, seasonsItem.season_number]">
+                            <div class="seaseon-card">
+                                <p class="gt-name">{{seasonsItem.season_number}}</p>
+                                <h6>{{seasonsItem.vote_average}}/10   <img src="./assest/icons8-star.gif" class="img-fluid"></h6>
+                                <img [src]="seasonsItem.poster_path?'https://image.tmdb.org/t/p/w300' + seasonsItem.poster_path : './assest/not_loaded_sample.gif'" alt="" class="img-fluid">
+                            </div>
+                            <div class="d-block justify-content-between align-items-center">
+                                <p class="gt-subtitle">{{seasonsItem.air_date | date:'yyyy'}}</p>
+                                <p class="gt-name">{{seasonsItem.name}}</p>
+                            </div>
+                        </div>
+                    </swiper-slide>
+                }
+            </swiper-container>
+        </div>
+    </div>
+</section>
+<section class="production">
+    <div class="container">
+        <h1>Production Companies List</h1>
+        <div class="col">
+            <div class="production-list">
+                @for (productionItem of tvDetails.production_companies; track $index) {
+                    <div class="card">
+                        <div class="seaseon-card">
+                            <img [src]="productionItem.logo_path?'https://image.tmdb.org/t/p/w300' + productionItem.logo_path : './assest/not_loaded_sample.gif'" alt="" class="img-fluid">
+                        </div>
+                        <div class="d-block justify-content-between align-items-center">
+                            <p class="gt-subtitle">{{productionItem.origin_country}}</p>
+                            <p class="gt-name">{{productionItem.name}}</p>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+<div class="getsimilar">
+    <div class="container">
+        <h1>Similar List</h1>
+        <div class="col">
+             <swiper-container navigation="false" autoplay-delay="2000" slides-per-view="4" speed="1000" loop="true"
+                css-mode="true" [breakpoints]="swiperpointsTv" mousewheel-force-to-axis="true">
+                @for (similarItem of getsimilar; track $index) {
+                     <swiper-slide lazy="true">
+                        <div class="card" [routerLink]="['/tvShowDetails',similarItem.id]">
+                            <div class="seaseon-card">
+                                <p class="gt-name" style="color: #000;">{{$index+1}}</p>
+                                <h6>{{similarItem.vote_average}}/10   <img src="./assest/icons8-star.gif" class="img-fluid"></h6>
+                                <img [src]="similarItem.poster_path?'https://image.tmdb.org/t/p/w300' + similarItem.poster_path : './assest/not_loaded_sample.gif'" alt="" class="img-fluid">
+                            </div>
+                            <div class="d-block justify-content-between align-items-center">
+                                <p class="gt-subtitle">{{similarItem.first_air_date | date :'yyyy' }}</p>
+                                <p class="gt-name">{{similarItem.name}}</p>
+                            </div>
+                        </div>
+                     </swiper-slide>
+                }
+                @empty {
+                    <p class="text-light">NO Found</p>
+                }
+            </swiper-container>
+        </div>
+    </div>
+</div>
+<div class="getRecommanded">
+    <div class="container">
+        <h1>Recommendations List</h1>
+        <div class="col">
+             <swiper-container navigation="false" autoplay-delay="1500" slides-per-view="4" speed="1000" loop="true"
+                css-mode="true" [breakpoints]="swiperpointsTv" mousewheel-force-to-axis="true">
+                @for (recommandeItem of getRecommanded; track $index) {
+                     <swiper-slide lazy="true">
+                        <div class="card" [routerLink]="['/tvShowDetails',recommandeItem.id]">
+                            <div class="seaseon-card">
+                                <p class="gt-name" style="color: #000;">{{$index+1}}</p>
+                                <h6>{{recommandeItem.vote_average}}/10   <img src="./assest/icons8-star.gif" class="img-fluid"></h6>
+                                <img [src]="recommandeItem.poster_path?'https://image.tmdb.org/t/p/w300' + recommandeItem.poster_path : './assest/not_loaded_sample.gif'" alt="" class="img-fluid">
+                            </div>
+                            <div class="d-block justify-content-between align-items-center">
+                                <p class="gt-subtitle">{{recommandeItem.first_air_date | date :'yyyy'}}</p>
+                                <p class="gt-name">{{recommandeItem.name}}</p>
+                            </div>
+                        </div>
+                     </swiper-slide>
+                }
+                @empty {
+                    <p class="text-light">NO Found</p>
+                }
+            </swiper-container>
+        </div>
+    </div>
+</div>
+</section>
+<section class="cast-screen">
+    <div class="container">
+        <h1>Crew</h1>
+        <div class="col">
+            <swiper-container navigation="false" autoplay-delay="1000" slides-per-view="4" speed="500" loop="true"
+                css-mode="false" [breakpoints]="swiperpointsTvcast" mousewheel-force-to-axis="true">
+                @for (crewItem of getCrew; track $index) {
+                    <swiper-slide lazy="true">
+                        <div class="card" [routerLink]="['/people-details', crewItem.id]">
+                            <div class="seaseon-card">
+                                <p class="gt-name">{{$index+1}}</p>
+                                <img [src]="crewItem.profile_path?'https://image.tmdb.org/t/p/w300' + crewItem.profile_path : './assest/no-images.png'" alt="" class="img-fluid">
+                            </div>
+                            <div class="d-block justify-content-between align-items-center">
+                                <p class="gt-subtitle">{{crewItem.known_for_department}}</p>
+                                <p class="gt-name">{{crewItem.name}}</p>
+                                <p class="gt-subtitle m-0 mb-2">{{crewItem.job}}</p>
+                            </div>
+                        </div>
+                    </swiper-slide>
+                }
+                @empty {
+                    <p class="text-dark"> NO Found DataBase</p>
+                }
+            </swiper-container>
+        </div>
+    </div>
+     <div class="container">
+        <h1> Cast</h1>
+        <div class="col">
+            <swiper-container navigation="false" autoplay-delay="1000" slides-per-view="4" speed="500" loop="true"
+                css-mode="false" [breakpoints]="swiperpointsTvcast" mousewheel-force-to-axis="true">
+                @for (castItem of getCast; track $index) {
+                    <swiper-slide lazy="true">
+                        <div class="card cast-img" [routerLink]="['/people-details', castItem.id]">
+                            <div class="seaseon-card">
+                                <p class="gt-name">{{$index+1}}</p>
+                                <img [src]="castItem.profile_path?'https://image.tmdb.org/t/p/w300' + castItem.profile_path : './assest/no-images.png'" alt="" class="img-fluid">
+                            </div>
+                            <div class="d-block justify-content-between align-items-center">
+                                <p class="gt-subtitle">{{castItem.known_for_department}}</p>
+                                <p class="gt-name">{{castItem.name}}</p>
+                            </div>
+                        </div>
+                    </swiper-slide>
+                }
+                @empty {
+                    <p class="text-dark">NO Found</p>
+                }
+            </swiper-container>
+        </div>
+    </div>
+</section>
+
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content bg-transparent">
+      <div class="modal-header bg-white">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">{{tvDetails.name}}</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body p-0">
+        <swiper-container css-mode="true" mousewheel-force-to-axis="true"  navigation="true" autoplay-delay="1000" slides-per-view="1" speed="000" loop="true">
+            @for (itemGetImage of getImagesList; track $index) {
+                <swiper-slide>
+                    <div class="image-list">
+                        <img [src]="'https://image.tmdb.org/t/p/w500' + itemGetImage.file_path"  class="img-fluid w-100 object-fit-cover">
+                    </div>
+                </swiper-slide>
+            }
+        </swiper-container>
+      </div>
+    
+    </div>
+  </div>
+</div>

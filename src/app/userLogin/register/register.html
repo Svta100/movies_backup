@@ -1,0 +1,57 @@
+<section class="login-users">
+    <div class="container">
+        <div class="col">
+            <div class="login-container">
+                <form [formGroup]="registerData" (ngSubmit)="registerForm(registerData)">
+                    <div class="col">
+                        <div class="row">
+                            <div class="col-12">
+                                <label>User Name</label>
+                                <input type="text" class="form-control" formControlName="userName">
+                                @if(registerData.controls['userName'].touched && !registerData.controls['userName'].valid){
+                                    <p class="plantext">Please Enter Your UserName</p>
+                                }
+                            </div>
+                            <div class="col-12">
+                                <label>Email Address</label>
+                                <input type="email" class="form-control" formControlName="email" >
+                                @if(registerData.controls['email'].touched && !registerData.controls['email'].valid){
+                                    @if (registerData.controls['email'].errors?.['required']) {
+                                        <p class="plantext">Enter Your Email Address</p>
+                                    }
+
+                                    @if (registerData.controls['email'].errors?.['email']) {
+                                        <p class="plantext">Enter a Valid Email Address</p>
+                                    }
+                                }
+                            </div>
+                            <div class="col-12 position-relative">
+                                 <label>Password</label>
+                                 <input [type]="showPassword? 'text' : 'password'" class="form-control" formControlName="password">
+                                 @if(registerData.controls['password'].touched && !registerData.controls['password'].valid){
+                                    <p class="plantext">Please Enter Your Password</p>
+                                }
+                                <img class="show-password" (click)="togglePassword()" [src]="showPassword? './assest/hide.png':'./assest/eye.png'">
+                            </div>
+                            <div class="col-12">
+                                <button class="btn btn-dark w-100" [disabled]="!registerData.valid">Sign Up</button>
+                            </div>
+                            <div class="col mt-3">
+                                @if(loginStatus === 'success') {
+                                    <div class="alert alert-success" role="alert">Register successful! Go to Login Tab </div>
+                                }
+                                
+                            </div>
+                            <div class="col-12">
+                                <p>
+                                    By creating an account you agree to Noxe's our 
+                                    terms and conditions and privacy policy.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>

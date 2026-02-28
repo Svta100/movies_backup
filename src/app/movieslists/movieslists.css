@@ -1,0 +1,275 @@
+.movies-list-title{
+    background: url(../../../public/assest/pexels-cottonbro-4009402.jpg);
+    padding: 80px 0px;
+    display: flex;
+    background-position: center center;
+    background-size: cover;
+    justify-content: center;
+    align-items: center;
+    height: 600px;
+    position: relative;
+    z-index: 1;
+
+}
+.movies-list-title::after{
+    content: "";
+    background: rgba(0, 0, 0, 0.65);
+    background-color: rgba(0, 0, 0, 0.65);
+    position: absolute;
+    left: 0px;
+    right: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+.movies-list-title h1{
+    font-size: 90px;
+    text-transform: uppercase;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    font-family: fantasy;
+    color: #fff;
+}
+.movies-list-title h6{
+    text-align: center;
+    margin-bottom: 14px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #fff;
+    line-height: 40px;
+}
+.movies-list-img img{
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: all 400ms;
+}
+.card-row .card img:hover{
+ transform: scale(1.1,1.1);
+}
+.card-row .card{
+    width: 250px;
+    max-width: 100%;
+    margin: auto;
+    border: 0px;
+    background: transparent;
+    border-radius: 0px;
+    margin-bottom: 14px;
+    overflow: hidden;
+    transition: all 400ms;
+}
+
+.movies-list-details h3{
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 2.5px;
+    letter-spacing: 0.35px;
+    line-height: 1.4;
+    color: #111111;
+    text-align: center;
+    padding: 10px 0px;
+}
+.movies-list-details h6{
+    font-size: 16px;
+    color: #111111b3;
+    font-weight: 400;
+    text-align: center;
+}
+.card-row{
+    display: flex;
+    flex-wrap: wrap;
+    
+}
+.movies-list-details{
+    position: absolute;
+    left: 0px;
+    right: 0px;
+    bottom: -35px;
+    z-index: 1;
+    height: 0px;
+    background: #111111d9;
+    padding: 17px 10px;
+    transition: all .8s;
+}
+.movies-date-lang {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.movies-date-lang h6{
+    font-size: 11px;
+    font-weight: 400;
+    text-transform: capitalize;
+    color: #fff;
+}
+.movies-list-details p{
+    font-size: 10px;
+    font-weight: 400;
+    text-transform: capitalize;
+    color: #fff;
+}
+.card:hover .movies-list-details{
+    height: 100px;
+    bottom: 0px;
+}
+.movies-list-img h6{
+    position: absolute;
+    right: 0px;
+    top: 0px;
+    width: fit-content;
+    height: fit-content;
+    background: #fff;
+    font-size: 9px;
+    padding: 4px 5px;
+    font-size: 12px;
+}
+.index-h6{
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width: fit-content;
+    height: fit-content;
+    background: #fff;
+    font-size: 9px;
+    padding: 4px 5px;
+    font-size: 12px;
+}
+.index-h6.active{
+    background: #ff0000 !important;
+    color: #fff;
+}
+.movies-list-img h6 img{
+    width: 10px;
+    height: 10px;
+}
+.movies-list-card-main{
+    background: #111;
+}
+.movies-list-card-main h1{
+    font-size: 36px;
+    color: #ffffffa8;
+    line-height: 55px;
+}
+.filter-div input{
+    width: 100%;
+    border: 0px;
+    background: transparent;
+    border: 1px solid #ffffff7e;
+    height: 45px;
+    border-radius: 0px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 400;
+    opacity: .5;
+
+}
+.filter-div select{
+    width: 100%;
+    border: 0px;
+    background-color: transparent;
+    border: 1px solid #ffffff7e;
+    height: 45px;
+    border-radius: 0px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 400;
+    opacity: .5;
+    padding: 10px 15px;
+
+}
+::placeholder{
+    color: #fff;
+    opacity: .7;
+}
+select, ::picker(select){
+    appearance: base-select;
+    width: 200px;
+    overflow: hidden;
+}
+::picker(select){
+    border: 0px;
+    margin: .4rem 0;
+    box-shadow: 0 0 5px rgba(0,0,0,.15);
+}
+option{
+    font-size: 14px;
+    color: #111;
+    background: #fff;
+    cursor: pointer;
+}
+@media  screen and (min-width: 500px) and (max-width: 800px) {
+    .card-row .card{
+        width: 218px;
+    }
+}
+@media  screen and (min-width: 900px) and (max-width: 980px) {
+    .card-row .card{
+        width: 220px;
+    }
+    .movies-list-img img{
+        width: 220px;
+        height: auto;
+    }
+}
+@media  screen and (min-width: 985px) and (max-width: 1080px) {
+    .card-row .card{
+        width: 290px;
+    }
+    .movies-list-img img{
+        width: 290px;
+        height: auto;
+    }
+}
+@media  screen and (min-width: 1090px) and (max-width: 1180px) {
+    .card-row .card{
+        width: 290px;
+    }
+    .movies-list-img img{
+        width: 290px;
+        height: auto;
+    }
+}
+@media only screen and (max-width:600px){
+    .movies-list-title h1{
+        font-size: 40px;
+    }
+    .movies-list-title{
+        height: 445px;
+    }
+    .movieslist-catd{
+        padding: 40px 6px;
+    }
+    .card-row .card{
+        width: 46%;
+        max-width: 100%;
+        text-align: center;
+    }
+    .movies-list-img img{
+        width: 173px;
+        max-width: 100%;
+        height: 200px;
+        object-fit: cover;
+    }
+    .movies-date-lang h6{
+        font-size: 7px;
+    }
+    .movies-list-details p {
+        font-size: 8px;
+        font-weight: 400;
+        text-transform: capitalize;
+        color: #fff;
+        text-align: center;
+    }
+    .tv-show-section h1, .movies-list-card-main h1{
+        font-size: 26px;
+        font-weight: 600;
+        color: #fff;
+        line-height: 63px;
+    }
+    .filter-div{
+        margin-bottom: 24px;
+    }
+}

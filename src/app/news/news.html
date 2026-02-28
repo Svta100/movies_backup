@@ -1,0 +1,34 @@
+<section class="home-news">
+    <div class="container">
+        <h1>Top News</h1>
+        <div class="col">
+            <div class="row">
+                @for (newsList of newslistdata; track $index) {
+                <div class="col-lg-4 col-md-6 col-sm-12 col-12 ">
+                    <div class="card">
+                        <div class="news-card">
+                            <div class="news-img">
+                                <img [src]="newsList.multimedia[2].url" alt="" class="img-fluid">
+                            </div>
+                            <div class="news-details">
+                                <h6>{{newsList.section}} , {{newsList.material_type_facet}}</h6>
+                                <h2>{{newsList.title}}</h2>
+                                <h5>Source By : <b>{{newsList.source}}</b> </h5>
+                                <h5>Published Date : <b>{{newsList.first_published_date |  date:'dd MMM yyyy, hh:mm:ss a'}}</b> </h5>
+                                <h5>by : <b>{{newsList.byline}}</b></h5>
+                                <p>
+                                    {{newsList.abstract}}
+                                </p>
+                                <a [href]="newsList.url" target="_blank"> Read More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+              }
+              @empty {
+                <h2 [ngClass]="'text-white'">No News Found</h2>
+                }
+            </div>
+        </div>
+    </div>
+</section>

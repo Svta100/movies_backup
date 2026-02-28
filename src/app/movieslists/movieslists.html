@@ -1,0 +1,90 @@
+<section class="movies-list-title">
+    <div class="container">
+        <div class="col">
+            <h6>Most Popular Movies</h6>
+            <h1>Movie Listing</h1>
+        </div>
+    </div>
+</section>
+<section class="movieslist-catd movies-list-card-main">
+    <div class="container">
+        <div class="col">
+            <div class="row align-items-center justify-content-center mb-4">
+                <div class="col-lg-3 col-md-6 col-sm-12 col-12">
+                    <h1>Filter Our Movies</h1>
+                </div>
+                 <div class="col-lg-3 col-md-6 col-sm-12 col-12">
+                    <div class="filter-div">
+                        <input type="text" #filterValue appUrlsDirective class="form-control" (keyup)="filterShow(filterValue.value)" placeholder="Please Enter Movies">
+                    </div>
+                </div>
+                 <div class="col-lg-3 col-md-6 col-sm-12 col-6">
+                    <div class="filter-div">
+                        <Select class="form-select" appCustomeDirective (change)="onchangeFilter($event)">
+                                <option value="0">--Genres--</option>
+                                @for(genresItem of genreList; track $index){
+                                    <option [value]="genresItem.id">{{genresItem.name}}</option>
+                                }
+                        </Select>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 col-sm-12 col-6">
+                    <div class="filter-div">
+                        <Select class="form-select" appCustomeDirective (change)="filterlanguage($event)">
+                                <option value="All">--All--</option>
+                                <option  [value]="'AT'">Austria</option>   
+                                <option [value]="'BE'">Belgium</option>   
+                                <option [value]="'BR'">Brazil</option> 
+                                <option [value]="'CN'">China</option>   
+                                <option [value]="'FR'">France</option>
+                                <option [value]="'DE'">Germany</option>
+                                <option [value]="'IN'">India</option>
+                                <option [value]="'IL'">Israel</option>
+                                <option [value]="'IE'">Ireland</option>
+                                <option [value]="'IT'">Italy</option>
+                                <option [value]="'JP'">Japan</option>
+                                <option [value]="'KR'">Korea</option>
+                                <option [value]="'NZ'">New Zealand</option>
+                                <option [value]="'PK'">Pakistan</option>
+                                <option [value]="'PH'">Philippines</option>
+                                <option [value]="'RU'">Russia</option> 
+                                <option [value]="'RO'">Romania</option>    
+                                <option [value]="'RS'">Serbia</option>
+                                <option [value]="'TH'">Thailand</option>         
+                                <option [value]="'US'">United States</option>
+                                <option [value]="'GB'">United Kingdom</option>
+                                                               
+                        </Select>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card-row ">
+                 @for (moviesItem of listMovies; track $index; let i = $index) {
+                    <div class="card " [routerLink]="['/moviesDetails',moviesItem.id, moviesItem.title | removeTitleSpace:' ':'-']">
+                        <div class="movies-list">
+                            <div class="movies-list-img">
+                                <h6 class="index-h6" [ngClass]="{'active': i%2==0}">#{{i+1}}</h6>
+                                <img [src]="moviesItem.poster_path?'https://image.tmdb.org/t/p/w500' + moviesItem.poster_path : './assest/no-images.png'" alt="{{moviesItem.title}}" title="{{moviesItem.title}}" loading="lazy">
+                                <h6>{{moviesItem.vote_average | number : '1.0-0'}}/10 <img src="./assest/icons8-star.gif" class=" img-fluid"></h6>
+                            </div>
+                            <div class="movies-list-details">
+                                <div class="movies-date-lang">
+                                    <h6>Year: {{moviesItem.release_date | date:'yyyy'}} </h6>
+                                    <h6>Lang: {{moviesItem.original_language | uppercase}} </h6>
+                                    <h6>Popular: {{moviesItem.popularity | number:'1.0-0'}} </h6>
+                                </div>
+                                <p> {{moviesItem.overview | limitPipeDescription:150:'...'}}</p>
+                            </div>
+                        </div>
+                    </div>
+                }
+                @empty {
+                    <h5 class="text-light text-center d-block m-auto">Data Not found!!</h5>   
+                }
+            </div>
+        </div>
+    </div>
+</section>
+<router-outlet></router-outlet>

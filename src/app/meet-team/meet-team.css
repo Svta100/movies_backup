@@ -1,0 +1,118 @@
+.team-list-title{
+    background: url(../../../public/assest/team-title-bar.webp);
+    padding: 80px 0px;
+    display: flex;
+    background-position: center center;
+    background-size: cover;
+    justify-content: center;
+    align-items: center;
+    height: 600px;
+    position: relative;
+    z-index: 1;
+
+}
+.team-list-title::after{
+    content: "";
+    background: rgba(0, 0, 0, 0.65);
+    background-color: rgba(0, 0, 0, 0.65);
+    position: absolute;
+    left: 0px;
+    right: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+.team-list-title h1{
+    font-size: 90px;
+    text-transform: uppercase;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    font-family: fantasy;
+    color: #fff;
+}
+.team-list-title h6{
+    text-align: center;
+    margin-bottom: 14px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #fff;
+    line-height: 40px;
+}
+.card{
+    border: 0px;
+    background: transparent;
+    text-align: center;
+    padding: 20px;
+}
+.card-team-name h3{
+    font-size: 22px;
+    font-weight: 600;
+    text-align: center;
+    margin-top: 20px;
+    color: #111;
+}
+.card-team-name h6{
+    font-size: 14px;
+    opacity: .6;
+    font-weight: 500;
+}
+.team-details-card ul{
+    padding-left: 0px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    list-style: none;
+    gap: 17px;
+}
+.team-details-card ul li img{
+    width: 20px;
+    filter: invert(1);
+}
+.team-details-card{
+    padding: 0px 50px;
+}
+.team-details-card{
+    font-size: 12px;
+    margin-bottom: 18px;
+    color: #fff;
+}
+.team-details-card {
+    position: absolute;
+    right: 0px;
+    left: 0px;
+    bottom: 100px;
+    z-index: -1;
+    opacity: 0;
+    transition: all .6s;
+}
+.card:hover .team-details-card {
+    z-index: 1;
+    opacity: 1;
+}
+.card:hover .team-card img {
+    opacity: .6;
+}
+.team-card{
+    background: #111
+}
+@media screen and (min-width:600px) and (max-width:800px) {
+    .team-list-title h1{
+        font-size: 64px;
+    }
+}
+@media screen and (min-width:300px) and (max-width:600px) {
+    .team-list-title h1{
+        font-size: 38px;
+    }
+    .team-list-title {
+        height: 420px;
+    }
+    .team-member-list{
+        padding: 16px 0px;
+    }
+    .card{
+        padding: 10px;
+    }
+}

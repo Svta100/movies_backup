@@ -1,0 +1,311 @@
+.pepole-list-title{
+    background: url(../../../public/assest/team-title-bar.webp);
+    padding: 80px 0px;
+    display: flex;
+    background-position: center center;
+    background-size: cover;
+    justify-content: center;
+    align-items: center;
+    height: 500px;
+    position: relative;
+    z-index: 1;
+
+}
+.pepole-list-title::after{
+    content: "";
+    background: rgba(0, 0, 0, 0.65);
+    background-color: rgba(0, 0, 0, 0.65);
+    position: absolute;
+    left: 0px;
+    right: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+.pepole-list-title h1{
+    font-size: 90px;
+    text-transform: uppercase;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    font-family: fantasy;
+    color: #fff;
+}
+.pepole-list-title h6{
+    text-align: center;
+    margin-bottom: 14px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #fff;
+    line-height: 40px;
+}
+.row-card{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+.people-list{
+    padding: 80px 100px;
+    background: #111;
+}
+.row-card .card{
+    width: 308px;
+    max-width: 100%;
+    position: relative;
+    z-index: 1;
+    /* margin: auto; */
+    margin-bottom: 0px;
+    border-radius: 0px;
+    border: 1px solid #fff;
+    background: transparent;
+    background: transparent;
+}
+.row-card .card img{
+    width: 308px;
+    max-width: 100%;
+    position: relative;
+    z-index: 1;
+    margin: auto;
+}
+.gender-department h6{
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+    color: #fff;
+    opacity: .7;
+    font-size: 13px;
+}
+.gender-department h6 p{
+    margin-bottom: 0px;
+    color: #fff;
+    opacity: .7;
+    font-size: 13px;
+}
+.gender-department{
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+}
+.peoname h5{
+    text-align: center;
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+}
+.peoname p{
+    text-align: center;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: normal;
+    margin-bottom: 18px;
+    color: #fff;
+    opacity: .7;
+}
+.numid {
+    background: gold;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 10px;
+    width: fit-content;
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    z-index: 2;
+}
+.filter-lsit input{
+    border: 1px solid #fff;
+    background: transparent;
+    color: #fff;
+    height: 55px;
+    border-radius: 0px;
+    width: 300px;
+    margin-bottom: 29px;
+}
+::placeholder {
+    color: #fff !important;
+    opacity: 1 !important;
+}
+.filter-input h2{
+    color: #fff;
+    margin-bottom: 10px;
+}
+.filter-input{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+ 
+
+@media screen and (min-width:700px) and (max-width:800px) {
+    .row-card .card{
+       width: 269px;
+    }
+    .gender-department h6 {
+        display: flex;
+        justify-content: space-between;
+        gap: 2px;
+    }
+}
+@media screen and (min-width:900px) and (max-width:999px) {
+    .row-card .card{
+       width: 241px;
+    }
+    .gender-department h6 {
+        display: flex;
+        justify-content: space-between;
+        gap: 2px;
+    }
+}
+@media screen and (min-width:1000px) and (max-width:1080px) {
+    .row-card .card{
+       width: 271px;
+    }
+    .gender-department h6 {
+        display: flex;
+        justify-content: space-between;
+        gap: 6px;
+    }
+}
+@media screen and (min-width:1100px) and (max-width:1170px) {
+    .row-card .card{
+       width: 294px;
+    }
+    .gender-department h6 {
+        display: flex;
+        justify-content: space-between;
+        gap: 6px;
+    }
+}
+@media screen and (min-width:1170px) and (max-width:1280px) {
+    .row-card .card{
+       width: 297px;
+    }
+    .gender-department h6 {
+        display: flex;
+        justify-content: space-between;
+        gap: 6px;
+    }
+}
+@media screen and (min-width:1300px) and (max-width:1399px) {
+    .row-card .card{
+       width: 263px;
+    }
+    .gender-department h6 {
+        display: flex;
+        justify-content: space-between;
+        gap: 6px;
+    }
+}
+@media screen and (min-width:1400px) and (max-width:1500px) {
+    .row-card .card{
+       width: 296px;
+    }
+    .gender-department h6 {
+        display: flex;
+        justify-content: space-between;
+        gap: 6px;
+    }
+}
+@media screen and (min-width:1800px) and (max-width:1900px) {
+    .row-card .card{
+        width: 306px;
+        max-width: 100%;
+        position: relative;
+        z-index: 1;
+        margin-bottom: 25px;
+        border-radius: 0px;
+        border: 0px;
+        background: transparent;
+    }
+}
+@media screen and (min-width:1900px) and (max-width:2300px) {
+    .row-card .card{
+        width: 270px;
+        max-width: 100%;
+    }
+}
+@media screen and (min-width:2500px) and (max-width:3000px) {
+    .row-card .card{
+        width: 270px;
+        max-width: 100%;
+    }
+}
+@media screen and (min-width:4000px) and (max-width:4500px) {
+    .row-card .card{
+        width: 270px;
+        max-width: 100%;
+    }
+}
+@media screen and (min-width:1800px) and (max-width:4500px) {
+    .people-list .container{
+        max-width: 1750px;
+    }
+    .peoname h5{
+        text-align: center;
+        font-size: 19px;
+        font-weight: 600;
+        color: #fff;
+    }
+}
+@media screen and (min-width:300px) and (max-width:600px) {
+    .pepole-list-title h1{
+        font-size: 38px;
+    }
+    .pepole-list-title {
+        height: 420px;
+    }
+    .pepole-list-title{
+        padding: 16px 0px;
+    }
+    .row-card .card{
+        width: 155px;
+        max-width: 100%;
+        position: relative;
+        z-index: 1;
+        margin: auto;
+        margin-bottom: 12px;
+        border-radius: 0px;
+        border: 0px;
+        background: transparent;
+    }
+    .row-card .card img{
+        width: 170px;
+        max-width: 100%;
+        position: relative;
+        z-index: 1;
+        margin: auto;
+    }
+    .people-list {
+        padding: 39px 3px;
+        background: #111;
+    }
+    .gender-department{
+        display: none;
+    }
+    .peoname{
+        margin-top: 12px;
+    }
+    .peoname h5 {
+        text-align: center;
+        font-size: 14px;
+        font-weight: 600;
+        color: #fff;
+    }
+    .peoname p {
+        text-align: center;
+        font-size: 12px;
+    }
+    .filter-lsit input{
+        border: 1px solid #fff;
+        background: transparent;
+        color: #fff;
+        height: 55px;
+        border-radius: 0px;
+        width: 100%;
+        margin-bottom: 29px;
+    }
+}

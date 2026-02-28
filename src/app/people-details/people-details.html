@@ -1,0 +1,133 @@
+<section class="people-details-title">
+    <div class="container">
+        <div class="col">
+            <h6>Noxe  Studio</h6>
+            <h1>People Details</h1>
+        </div>
+    </div>
+</section>
+<section class="people-details-info">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3 col-md-5 col-sm-12 col-12">
+                <img [src]="peopleDetails.profile_path?'https://image.tmdb.org/t/p/w500'+ peopleDetails.profile_path:'./assest/no-images.png'" class="w-100 rounded-3" alt="">
+            </div>
+            <div class="col-lg-8 col-md-7 col-sm-12 col-12">
+                <div class="peopledetails-main">
+                    <h2>{{peopleDetails.name}}</h2>
+                    <p><strong>Biography:</strong> <br>
+                        <p class="bio-p">
+                        {{peopleDetails.biography? peopleDetails.biography : 'Biography Not Found !'}}
+                        </p>
+                    <hr>
+                    <p><strong>Known For :</strong> {{peopleDetails.known_for_department}}</p>
+                    <p><strong>Gender :</strong>
+                        @if (peopleDetails.gender == 1) {
+                            Female
+                        }
+                        @else {
+                            Male
+                        }
+                    </p>
+                    <p><strong>imdb_id :</strong> {{peopleDetails.imdb_id}}</p>
+                    <p><strong>Birthday :</strong> {{peopleDetails.birthday}}</p>
+                    <p><strong>popularity :</strong> {{peopleDetails.popularity}}</p>
+                    <p><strong>Place of Birth :</strong> {{peopleDetails.place_of_birth? peopleDetails.place_of_birth : 'Not Found !' }}</p>
+                </div>
+                <button [routerLink]="'/peoplelist'" class="btn">Go Back</button>
+                 <button [routerLink]="'/home'" class="btn ms-3">Go Home</button>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="people-movie-credits-card">
+    <div class="container-fluid">
+        <h1>Known For</h1>
+        <div class="col">
+            <div class="row-card">
+                @for (itemCastPeople of peopleMovieCast; track $index) {
+                    <div class="card" [routerLink]="['/moviesDetails',itemCastPeople.id,itemCastPeople.title]">
+                        <div class="card-image">
+                            <img [src]="itemCastPeople.poster_path?'https://image.tmdb.org/t/p/w300'+itemCastPeople.poster_path : './assest/no-images.png' " class="img-fluid w-100 rounded-0">
+                        </div>
+                        <div class="card-body">
+                            <div class="details-movies">
+                                <h5 class="text-center">{{itemCastPeople.title |slice:0:20}}</h5>
+                                <div>
+                                    <h6>Date : {{itemCastPeople.release_date |date:'yyyy'}}</h6>
+                                    <h6>Role : {{itemCastPeople.character}}</h6>
+                                </div>
+                                <div>
+                                    <h6 >Popular : {{itemCastPeople.popularity}}</h6>
+                                    <h6>Language : {{itemCastPeople.original_language | uppercase}}</h6>
+                                </div>
+                                <div>
+                                    <h6 >Vote Average : {{itemCastPeople.vote_average}}</h6>
+                                    <h6>Vote Count : {{itemCastPeople.vote_count}}</h6>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+                @empty {
+                    <h2 class="text-center text-light ">No Cast Details Found !</h2>
+                }
+            </div>
+        </div>
+        <div class="col">
+            <div class="row-card">
+                @for (itemCastPeople of peopleMovieCrew; track $index) {
+                    <div class="card" [routerLink]="['/moviesDetails',itemCastPeople.id,itemCastPeople.title]">
+                        <div class="card-image">
+                            <img [src]="itemCastPeople.poster_path?'https://image.tmdb.org/t/p/w300'+itemCastPeople.poster_path : './assest/no-images.png' " class="img-fluid w-100 rounded-0">
+                        </div>
+                        <div class="card-body">
+                            <div class="details-movies">
+                                <h5 class="text-center">{{itemCastPeople.title |slice:0:20}}</h5>
+                                <div>
+                                    <h6>Date : {{itemCastPeople.release_date |date:'yyyy'}}</h6>
+                                    <h6>Role : {{itemCastPeople.character}}</h6>
+                                </div>
+                                <div>
+                                    <h6 >Popular : {{itemCastPeople.popularity}}</h6>
+                                    <h6>Language : {{itemCastPeople.original_language | uppercase}}</h6>
+                                </div>
+                                <div>
+                                    <h6 >Vote Average : {{itemCastPeople.vote_average}}</h6>
+                                    <h6>Vote Count : {{itemCastPeople.vote_count}}</h6>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+                @empty {
+                    <h2 class="text-center text-light ">No Crew Details Found !</h2>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+<section class="pepole-gallery p-0">
+    <div class="container">
+        <div class="col">
+            <h2 class="text-center mb-4">Gallery</h2>
+            <div class="row-gallery row">
+                <swiper-container [loop]="peopleImages.length >=6" [slidesPerView]="3" [slidesPerGroup]="1" navigation="false" autoplay-delay="1000" slides-per-view="4" speed="500" loop="true"
+                   css-mode="false" [breakpoints]="swiperBreakImagespoints" mousewheel-force-to-axis="true">
+                   @for (profileItem of peopleImages; track $index) {
+                        <swiper-slide lazy="true">
+                            <div class="card">
+                                <img [src]="'https://image.tmdb.org/t/p/w500'+ profileItem.file_path" class="w-100 rounded-3" loading="lazy">
+                            </div>
+                        </swiper-slide>
+                    }
+                    @empty {
+                        <h2 class="text-center">No Images Found !</h2>
+                    }
+                </swiper-container>
+            </div>
+        </div>
+    </div>
+</section>
+<app-testimonials></app-testimonials>
+<app-news></app-news>

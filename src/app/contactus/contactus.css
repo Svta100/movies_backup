@@ -1,0 +1,128 @@
+.contactus-title{
+    background: url(../../../public/assest/timeline-slider-1.webp);
+    padding: 80px 0px;
+    display: flex;
+    background-position: center center;
+    background-size: cover;
+    justify-content: center;
+    align-items: center;
+    height: 400px;
+    position: relative;
+    z-index: 1;
+
+}
+.contactus-title::after{
+    content: "";
+    background: rgba(0, 0, 0, 0.65);
+    background-color: rgba(0, 0, 0, 0.65);
+    position: absolute;
+    left: 0px;
+    right: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+.contactus-title h1{
+    font-size: 70px;
+    text-transform: uppercase;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    font-family: fantasy;
+    color: #fff;
+}
+.contactus-title h6{
+    text-align: center;
+    margin-bottom: 14px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #fff;
+    line-height: 40px;
+}
+.contactus-from-content input{
+    border: 1px solid #00000075;
+    height: 50px;
+    border-radius: 0px;
+    margin-bottom: 24px;
+    color: #00000075;
+    font-size: 14px;
+    font-weight: 400;
+}
+::placeholder{
+    color: #00000075;
+    font-size: 14px;
+    font-weight: 400;
+}
+.contactus-from-content textarea{
+    padding: 10px 12px;
+    border-radius: 0px;
+    height: 215px;
+    margin-bottom: 24px;
+    font-size: 14px;
+    font-weight: 400;
+}
+.contact-title-main {
+    margin-bottom: 40px;
+}
+.contact-title-main h6{
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 24px;
+    color: #000000a6;
+}
+.contact-title-main p{
+    font-size: 14px;
+    font-weight: 400;
+    margin-bottom: 12px;
+    color: #000000a6;
+}
+.contact-title{
+    padding: 0px 14px 0px 0px;
+}
+.btn{
+    padding: 14px 21px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding-right: 45px;
+    padding-left: 45px;
+    background: #db6a6a;
+    color: #fff;
+    border-radius: 0px;
+}
+/* .ng-untouched input{
+    border: 1px solid #db6a6a;
+}
+.ng-untouched textarea{
+    border: 1px solid #db6a6a;
+} */
+.alert{
+    position: absolute;
+    right: 35px;
+    top: 35px;
+}
+.contactus-from-content p{
+    font-size: 12px;
+    margin-bottom: 12px;
+    color: red;
+    font-weight: 300;
+    margin-top: -16px;
+}
+@media only screen and (max-width:600px){
+    .contactus-title h1{
+        font-size: 40px;
+    }
+    .contactus-from{
+        padding: 35px 12px;
+    }
+    .contactus-from-content textarea{
+        padding: 10px 12px;
+        border-radius: 0px;
+        height: 150px;
+        margin-bottom: 24px;
+        font-size: 14px;
+        font-weight: 400;
+    }
+
+}

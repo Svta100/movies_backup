@@ -1,0 +1,114 @@
+<section class="season-posterdetails">
+    <div class="container">
+        <div class="col">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 col-sm-12 col-12">
+                    <img [src]="seasonDetails.poster_path?'https://image.tmdb.org/t/p/original' + seasonDetails.poster_path:'./assest/404-error-page-svg-animation.gif'"
+                        class="img-fluid w-100">
+                </div>
+                <div class="col-lg-8 col-md-6 col-sm-12 col-12">
+                    <div class="seasonDetails">
+                        <h2 class="gt-name">{{seasonDetails.name}}</h2>
+                        <p class="gt-date"><strong>Air Date</strong> {{seasonDetails.air_date}}</p>
+                        <p class="gt-date"><strong>Vote</strong> {{seasonDetails.vote_average}}</p>
+                        <p class="gt-overview"><strong>Overview</strong> <br>{{seasonDetails.overview}}</p>
+                        <p><strong>Networks</strong></p>
+                        <div>
+                            @for (networksItem of seasonDetails.networks; track $index) {
+                            <div class="season-networkinfo">
+                                <img [src]="networksItem.logo_path?'https://image.tmdb.org/t/p/w200'+ networksItem.logo_path:'./assest/no-images.png'"
+                                    class="img-fluid season-networklogo">
+                                <h5>{{networksItem.name}}</h5>
+                                <h6>{{networksItem.origin_country}}</h6>
+                            </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="season-episodes">
+    <div class="container">
+        <h2 class="gt-sectiontitle">Episodes And Details</h2>
+        @for (itemEpisode of episodesDetails; track $index) {
+        <div class="col card card-episode">
+            <div class="row">
+                <div class="col-lg-5 col-md-12 col-sm-12 col-12">
+                    <div class="card-episode-img">
+                        <img [src]="itemEpisode.still_path?'https://image.tmdb.org/t/p/w500' + itemEpisode.still_path:'./assest/404-error-page-svg-animation.gif'"
+                            class="img-fluid w-100">
+                    </div>
+                     <div class="card-episode-details">
+                        <h2>{{itemEpisode.name}}</h2>
+                        <div class="episode-list">
+                            <h5>
+                                <p><Strong>Date</Strong> : {{itemEpisode.air_date}}</p>
+                            </h5>
+                            <h5>
+                                <p><Strong>Episode No</Strong> : {{itemEpisode.episode_number}}</p>
+                            </h5>
+                            <h5>
+                                <p><Strong>Episode Type</Strong> : {{itemEpisode.episode_type}}</p>
+                            </h5>
+                            <h5>
+                                <p><Strong>Production code</Strong> : {{itemEpisode.production_code}}</p>
+                            </h5>
+                        </div>
+                        <div class="episode-list">
+                            <h5>
+                                <p><Strong>Runtime </Strong> : {{itemEpisode.runtime}} Min</p>
+                            </h5>
+                            <h5>
+                                <p><Strong>Season NO. </Strong> : {{itemEpisode.season_number}}</p>
+                            </h5>
+                            <h5>
+                                <p><Strong>Vote Average</Strong> : {{itemEpisode.vote_average}}</p>
+                            </h5>
+                            <h5>
+                                <p><Strong>Vote Count</Strong> : {{itemEpisode.vote_count}}</p>
+                            </h5>
+                        </div>
+                       <div class="overviesp">
+                         <p>
+                            <strong>Overview : </strong>  {{itemEpisode.overview}}
+                          </p>
+                       </div>
+                    </div>
+                </div>
+                <div class="col-lg-7 col-md-12 col-sm-12 col-12">
+                    <div class="card-of-main-member">
+                        <h2> Crew & Stars</h2>
+                         <swiper-container navigation="false" autoplay-delay="1000" slides-per-view="4" speed="500" loop="true"
+                           css-mode="true" [breakpoints]="swiperBreakImagespoints" mousewheel-force-to-axis="true">
+                            @for (crewItem of itemEpisode.crew; track $index) {
+                            <swiper-slide lazy="true">
+                                <div class="card" [routerLink]="['/people-details', crewItem.id]">
+                                    <img [src]="crewItem.profile_path?'https://image.tmdb.org/t/p/w300'+ crewItem.profile_path: './assest/no-images.png'" class="card-img-top img-fluid" alt="">
+                                    <div class="card-body">
+                                        <h5 class="card-title">{{crewItem.name}}</h5>
+                                        <h5 class="card-title-sub">{{crewItem.job}}</h5>
+                                    </div>
+                                </div>
+                            </swiper-slide>
+                            }
+                            @for (guestStarItem of itemEpisode.guest_stars; track $index) {
+                                <swiper-slide>
+                                <div class="card" [routerLink]="['/people-details', guestStarItem.id]">
+                                    <img [src]="guestStarItem.profile_path?'https://image.tmdb.org/t/p/w300'+ guestStarItem.profile_path: './assest/no-images.png'" class="card-img-top img-fluid" alt="">
+                                    <div class="card-body">
+                                        <h5 class="card-title">{{guestStarItem.name}}</h5>
+                                        <h5 class="card-title-sub">{{guestStarItem.known_for_department}} ({{guestStarItem.character}})</h5>
+                                    </div>
+                                </div>
+                                </swiper-slide>
+                            }
+                         </swiper-container>
+                    </div>
+                </div>
+            </div>
+        </div>
+        }
+    </div>
+</section>

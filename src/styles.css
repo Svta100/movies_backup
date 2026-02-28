@@ -1,0 +1,160 @@
+/* You can add global styles to this file, and also import other style files */
+.bg-image:not([class*=absolute]) {
+    position: absolute;
+}
+
+.bg-image {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+.bg-image {
+    object-fit: cover;
+}
+section{
+    position: relative;
+    padding: 60px 0px;
+}
+.navbar-expand-lg .navbar-nav{
+    gap: 30px;
+}
+section{
+    position: relative;
+}
+.nav-link{
+    color: #fff !important;
+    font-size: 14px;
+    line-height: normal;
+    font-weight: 400;
+}
+.menu-right ul{
+    display: flex;
+    justify-content: right;
+    gap: 10px;
+    list-style: none;
+    align-items: center;
+    margin-bottom: 0px;
+}
+.menu-right ul img{
+    width: 20px;
+    height: 20px;
+    transition: ease-in .5s;
+    filter: invert(1);
+}
+.gt-profile{
+    transition: ease-in .52s;
+     margin-top: 15px;
+}
+.gt-profile:hover{
+    border: 1px solid #111;
+   
+}
+@media only screen and (max-width:600px){
+    .navbar-expand-lg .navbar-nav {
+        gap: 19px;
+        margin-top: 20px !important;
+        padding: 0px 9px;
+    }
+    .menu-right ul {
+        display: flex;
+        justify-content: left;
+        gap: 30px;
+        list-style: none;
+        align-items: center;
+        margin-bottom: 27px;
+        padding-left: 7px;
+        margin-top: 24px;
+    }
+    .navbar-toggler{
+        border: 0px;
+        color: #000;
+    }
+}
+.tv-detailks-page{
+    position: relative;
+    height: 720px;
+}
+.card{
+    cursor: pointer;
+}
+
+.btn-white-md {
+    background-color: #fff;
+    color: #111;
+    border-radius: 30px;
+    padding: 10px 30px;
+    font-size: 16px;
+    font-weight: 500;
+    border: none;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    line-height: 28px;
+}
+.movies-list-img::after{
+    content: "";
+    background: url(../public/assest/noxe_Logo_75df01f404.svg) no-repeat;
+    position: absolute;
+    bottom: 5px;
+    right: 6px;
+    width: 28px;
+    height: 14px;
+    background-size: contain;
+    background-position: center center;
+}
+.movies-list-img img, .card .people-img{
+    transition: all 0.7s ease;
+}
+.movies-list-img:hover img{
+    transform: scale(1.2);
+}
+.card .people-img:hover{
+    transform: scale(.95);
+}
+.card{
+    overflow: hidden;
+}
+@media only screen and (max-width:600px){
+    .movies-list-img::after{
+        width: 33px;
+        height: 8px;
+    }
+    .navbar-toggler{
+        border: 1px solid #fff;
+        color: #fff;
+        background: #fff;
+    }
+}
+
+@media only screen and (min-width:820px){
+    .navbar-toggler{
+        border: 1px solid #fff;
+        color: #fff;
+        background: #fff;
+    }
+    .site-navbar{
+        display: none;
+    }
+}
+
+@media  screen and (min-width: 900px) and (max-width: 1190px) {
+    .navbar-expand-lg .navbar-nav {
+        gap: 0px;
+    }
+}
+@media  screen and (min-width: 300px) and (max-width: 800px) {
+    .navbar-toggler{
+        background: #fff;
+    }
+}
+@media  screen and (min-width: 1200px) and (max-width: 1290px) {
+    .card{
+      width: 270px !important;
+    }
+}
+@media  screen and (min-width: 1300px) and (max-width: 1390px) {
+    .card{
+      width: 270px !important;
+    }
+}

@@ -1,0 +1,229 @@
+<section class="details-page-banner">
+    <img [src]="moviesDetails?.backdrop_path? 'https://image.tmdb.org/t/p/w1280' + moviesDetails?.backdrop_path : './assest/Image_not_available.png'" alt="" class="bg-image">
+    <!-- <img *ngIf="moviesDetails.backdrop_path" [src]="moviesDetails.backdrop_path? 'https://image.tmdb.org/t/p/w1280' + moviesDetails.backdrop_path : './assest/title-image-10-1255x790.jpg.webp'" class="bg-image"> -->
+    <div class="container">
+        <div class="details-title">
+            @if (moviesDetails) {
+                 <h1>{{moviesDetails.title}}</h1>
+            }
+           
+        </div>
+    </div>
+</section>
+<section class="details-section-img-details">
+    <div class="container">
+        <div class="col">
+            @if (moviesDetails) {
+                <div class="row">
+                    <div class="col-lg-3 col-sm-12 col-12 col-md-12 text-center">
+                        <div class="img-details">
+                            <img [src]="moviesDetails.poster_path?'https://image.tmdb.org/t/p/w500' + moviesDetails.poster_path : './assest/not_loaded_sample.gif'"
+                                alt="{{moviesDetails.original_title}}" title="{{moviesDetails.original_title}}"
+                                class="img-fluid img-thumbnail">
+                        </div>
+                    </div>
+                    <div class="col-lg-9 col-sm-12 col-12 col-md-12">
+                        <div class="details-content">
+                            
+                            <h1>{{moviesDetails.title}}</h1>
+                            <h6 class="tag">Tag : <span>{{moviesDetails.tagline? moviesDetails.tagline :'Not Found!'  | titlecase}}</span></h6>
+                            <h6 class="tag">Language : <span>{{moviesDetails.spoken_languages[0].english_name}}</span></h6>
+                            <h6 class="tag">KeyWords :
+                                @for (keyItem of keyWordList; track $index) {
+                                    <span>{{keyItem.name | titlecase}}, </span>
+                                }
+                                @empty {
+                                    <span>No Found !</span>
+                                }
+                            </h6>
+                            <p>{{moviesDetails.overview}}</p>
+                            <div class="like-count-list">
+                                <ul>
+                                    <li><h5>Vote Count : </h5> <span>{{moviesDetails.vote_count}}</span></li>
+                                    <li><h5>Vote Average : </h5> <span>{{moviesDetails.vote_average}}</span></li>
+                                    <li><h5>Vote Popularity : </h5><span>{{moviesDetails.popularity}}</span></li>
+                                    <li><h5>Vote RunTime : </h5><span>{{moviesDetails.runtime}}</span></li>
+                                </ul>
+                            </div>
+                            <div class="like-count-list">
+                                <ul>
+                                    <li><h5>Budget :</h5> <span>{{moviesDetails.budget | currency:'USD'}}</span></li>
+                                    <li><h5>Revenue :</h5> <span>{{moviesDetails.revenue| currency:'USD'}}</span></li>
+                                    <li><h5>Status :</h5><span>{{moviesDetails.status}}</span></li>
+                                    <li><h5>Date :</h5><span>{{moviesDetails.release_date | date:'mediumDate'}}</span></li>
+                                </ul>
+                            </div>
+                        
+                            <div class="production_companies">
+                                @for (productionList of moviesDetails.production_companies; track $index) {
+                                    <div class="production-name card">
+                                        <img [src]="productionList.logo_path?'https://image.tmdb.org/t/p/w500' + productionList.logo_path : './assest/No_Picture.jpg'" alt="Logo" class="img-fluid">
+                                        <h5>{{productionList.name}}</h5>
+                                        <h6>Origin Country : {{productionList.origin_country}}</h6>
+                                    </div>
+                                }
+                            </div>
+                            <button type="button" class="btn btn-white" data-bs-toggle="modal" data-bs-target="#exampleModal">See <img src="./assest/icons8-photo-gallery.gif" class="img-fluid" style="height: 30px;width: 30px;"></button>
+                            <div class="btn-warp gap-3 d-flex"  [style.dislay]="'flex'">
+                                <button type="button" [style.padding.px]="9" class="btn btn-white" routerLink="/moviesList">Back</button>
+                                <button type="button" [style.padding.px]="9" class="btn btn-white" routerLink="/home">Home</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+<section class="Cast-Crew">
+    <div class="container">
+        <h1>Cast & Crew </h1>
+        <div class="col">
+            <swiper-container navigation="false" autoplay-delay="500" slides-per-view="4" speed="500" loop="true"
+                css-mode="false" [breakpoints]="swiperBreakpointsCast" mousewheel-force-to-axis="true">
+                 @for (itemCast of getCastList; track $index) {
+                <swiper-slide lazy="true">
+                    <div class="card" [routerLink]="['/people-details', itemCast.id,itemCast.name]">
+                        <div class="gt-item">
+                            <div class="gt-profile">
+                                <div class="gt-photo">
+                                    <img [src]="itemCast.profile_path?'https://image.tmdb.org/t/p/w300' + itemCast.profile_path : './assest/no-images.png'" width="100" height="100"  decoding="async" loading="lazy" >
+                                </div>
+                                <div class="gt-title">
+                                    <span class="gt-name">{{itemCast.name}}</span>
+                                    <span class="gt-subtitle">{{itemCast.known_for_department}}</span>
+                                </div>
+                            </div>
+                            <div class="gt-details"></div>
+                        </div>
+                    </div>
+                </swiper-slide>
+            }
+            </swiper-container>
+        </div>
+         <div class="col">
+            <swiper-container navigation="false" autoplay-delay="500" slides-per-view="4" speed="500" loop="true"
+                css-mode="false" [breakpoints]="swiperBreakpointsCast" mousewheel-force-to-axis="true">
+                 @for (itemCast of getCrewList; track $index) {
+                <swiper-slide lazy="true">
+                    <div class="card"  [routerLink]="['/people-details', itemCast.id]">
+                        <div class="gt-item">
+                            <div class="gt-profile">
+                                <div class="gt-photo">
+                                    <img [src]="itemCast.profile_path?'https://image.tmdb.org/t/p/w300' + itemCast.profile_path : './assest/no-images.png'" width="100" height="100"  decoding="async" loading="lazy" >
+                                </div>
+                                <div class="gt-title">
+                                    <span class="gt-name">{{itemCast.name}}</span>
+                                    <span class="gt-subtitle">{{itemCast.known_for_department}}</span>
+                                </div>
+                            </div>
+                            <div class="gt-details"></div>
+                        </div>
+                    </div>
+                </swiper-slide>
+            }
+            </swiper-container>
+        </div>
+    </div>
+</section>
+<section class="movieslist-catd-series movieslist-catd-similar pb-0">
+    <div class="container">
+        <h1>Similar Movies</h1>
+        <swiper-container navigation="true" autoplay-delay="2500" slides-per-view="4" speed="1000" loop="true"
+            css-mode="true" [breakpoints]="swiperBreakpoints" mousewheel-force-to-axis="true">
+            @for (moviesList of getSimilarMovies; track $index) {
+            <swiper-slide lazy="true">
+                <div class="card"  [routerLink]="['/moviesDetails',moviesList.id,moviesList.title | removeTitleSpace:' ':'-']">
+                    <div class="movies-list">
+                        <div class="movies-list-img">
+                            <img [src]="moviesList.poster_path?'https://image.tmdb.org/t/p/w500' + moviesList.poster_path: './assest/title-poster-10-600x885.jpg.webp'"
+                                alt="{{moviesList.title}}" title="{{moviesList.title}}" loading="lazy"
+                                class="img-fluid">
+                            <h6>{{moviesList.vote_average | number : '1.0-0'}}/10 <img src="./assest/icons8-star.gif"
+                                    class=" img-fluid"></h6>
+                            <h5 class="index">#{{$index+1}}</h5>
+                        </div>
+                        <div class="movies-list-details">
+                            <div class="media-and-language">
+                                <h6>Vote:<span>{{moviesList.vote_count}}</span></h6>
+                                <h6>Lang:<span>{{moviesList.original_language}}</span></h6>
+                                <h6>Average:<span>{{moviesList.vote_average}}</span></h6>
+                            </div>
+                            <div class="vote-and-date">
+                                <p>{{moviesList.overview}}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </swiper-slide>
+            }
+            @empty {
+                <p  class="text-white text-center">Not Found Similar Movies</p>
+            }
+        </swiper-container>
+        
+    </div>
+</section>
+<section class="movieslist-catd-series movieslist-catd-similar p-0">
+    <div class="container">
+        <h1>Recommendations</h1>
+        <swiper-container navigation="true" autoplay-delay="3000" slides-per-view="5" speed="2000" loop="true"
+            css-mode="true" [breakpoints]="swiperBreakpoints" mousewheel-force-to-axis="true">
+            @for (moviesListRecommed of getRecommedMovies; track $index) {
+            <swiper-slide lazy="true">
+                <div class="card"  [routerLink]="['/moviesDetails',moviesListRecommed.id,moviesListRecommed.title | removeTitleSpace:' ':'-']">
+                    <div class="movies-list">
+                        <div class="movies-list-img">
+                            <img [src]="moviesListRecommed.poster_path?'https://image.tmdb.org/t/p/w500' + moviesListRecommed.poster_path: './assest/title-poster-10-600x885.jpg.webp'"
+                                alt="{{moviesListRecommed.title}}" title="{{moviesListRecommed.title}}" loading="lazy"
+                                class="img-fluid">
+                            <h6>{{moviesListRecommed.vote_average | number : '1.0-0'}}/10 <img
+                                    src="./assest/icons8-star.gif" class=" img-fluid"></h6>
+                            <h5 class="index">#{{$index+1}}</h5>
+                        </div>
+                        <div class="movies-list-details">
+                            <div class="media-and-language">
+                                <h6>Language:<span>{{moviesListRecommed.original_language}}</span></h6>
+                                <h6>Average:<span>{{moviesListRecommed.vote_average}}</span></h6>
+                            </div>
+                            <div class="vote-and-date">
+                                <p>{{moviesListRecommed.overview}}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </swiper-slide>
+            }
+            @empty {
+                <p class="text-white text-center">Not Found Recommendations Movies</p>
+            }
+        </swiper-container>
+    </div>
+</section>
+
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">{{moviesDetails.title}}</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body p-0">
+        <swiper-container css-mode="true" mousewheel-force-to-axis="true"  navigation="true" autoplay-delay="1000" slides-per-view="1" speed="000" loop="true">
+            @for (itemGetImage of getImageshow; track $index) {
+                <swiper-slide>
+                    <div class="image-list">
+                        <img [src]="'https://image.tmdb.org/t/p/w500' + itemGetImage.file_path"  class="img-fluid w-100 object-fit-cover">
+                    </div>
+                </swiper-slide>
+            }
+        </swiper-container>
+      </div>
+      <div class="modal-footer d-none">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div>
+<router-outlet></router-outlet>

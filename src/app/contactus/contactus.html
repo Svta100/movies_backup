@@ -1,0 +1,99 @@
+<section class="contactus-title">
+    <div class="container">
+        <div class="col">
+            <h1>Contact us</h1>
+        </div>
+    </div>
+</section>
+<section class="contactus-from">
+    <div class="container">
+        <div class="col">
+            <div class="row">
+                <div class="col-lg-3 col-md-12 col-sm-12 col-12">
+                    <div class="contact-title">
+                        <div class="contact-title-main">
+                            <h6>Contact Us</h6>
+                            <p>
+                                Get in touch with us<br> hello@gloriathemes.com or tell about 
+                                more your project in form and we contact with you.
+                            </p>
+                        </div>
+                        <div class="contact-title-main">
+                            <h6>Noxe Studio</h6>
+                            <p>
+                                hello@gloriathemes.com<br>
+                                +(01) 426-9824<br>
+                                1418 Noxe Street, Suite 3845, Mumbai,
+                                MH 454553
+                                India
+
+                            </p>
+                        </div>
+                        <div class="contact-title-main">
+                            <h6>Center Office</h6>
+                            <p>
+                                +(01) 123-432-434
+                                hello@vijaygloriathemes.com
+                                12369, Mumbai, MH 454553,India
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-9 col-md-12 col-sm-12 col-12">
+                    <div class="contactus-from-content">
+                        <form  [formGroup]="contactForm" (ngSubmit)="submitFrom(contactForm)">
+                            <div class="row">
+                                <div class="col-lg-6 col-sm-12 col-12 col-md-6">
+                                    <input type="text" class="form-control" formControlName="name" placeholder="Enter Your Name">
+                                    @if (contactForm.controls['name'].touched && !contactForm.controls['name'].valid) {
+                                        <p>Please Enter Your Name</p>
+                                    }
+                                </div>
+                                <div class="col-lg-6 col-sm-12 col-12 col-md-6">
+                                    <input type="email" class="form-control" formControlName="email" placeholder="Enter Your Email">
+                                     @if (contactForm.controls['email'].touched && !contactForm.controls['email'].valid) {
+                                        <p>Please Enter Your Email</p>
+                                    }
+                                </div>
+                                <div class="col-lg-6 col-sm-12 col-12 col-md-6">
+                                    <input type="text" class="form-control" formControlName="phone" placeholder="Enter Your Phone">
+                                    @if (contactForm.controls['phone'].touched && !contactForm.controls['phone'].valid) {
+                                        <p>Please Enter Your Phone</p>
+                                    }
+                                </div>
+                                <div class="col-lg-6 col-sm-12 col-12 col-md-6">
+                                    <input type="text" class="form-control" formControlName="subject" placeholder="Enter Your Subject">
+                                    @if (contactForm.controls['subject'].touched && !contactForm.controls['subject'].valid) {
+                                        <p>Please Enter Your Subject</p>
+                                    }
+                                </div>
+                                <div class="col-lg-12 col-sm-12 col-12 col-md-12">
+                                    <input type="text" class="form-control" formControlName="address" placeholder="Enter Your Address">
+                                    @if (contactForm.controls['address'].touched && !contactForm.controls['address'].valid) {
+                                        <p>Please Enter Your Address</p>
+                                    }
+                                </div>
+                                <div class="col-12">
+                                    <textarea class="w-100" formControlName="message"  placeholder="Your Message"></textarea>
+                                    @if (contactForm.controls['message'].touched && !contactForm.controls['message'].valid) {
+                                        <p>Please Enter Your Message</p>
+                                    }
+                                </div>
+                                <div class="col-12">
+                                    <button class="btn" [disabled]="contactForm.invalid">Send Message</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    @if (showPop) {
+        <div class="alert alert-success d-flex align-items-center" [ngClass]="" role="alert">
+            <div>
+              Your Form Submit Successfully Thanks!!
+            </div>
+        </div>
+    }
+</section>

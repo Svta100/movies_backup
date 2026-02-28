@@ -1,0 +1,208 @@
+.news-list-title{
+    background: url(../../../public/assest/team-title-bar.webp);
+    padding: 80px 0px;
+    display: flex;
+    background-position: center center;
+    background-size: cover;
+    justify-content: center;
+    align-items: center;
+    height: 600px;
+    position: relative;
+    z-index: 1;
+
+}
+.news-list-title::after{
+    content: "";
+    background: rgba(0, 0, 0, 0.65);
+    background-color: rgba(0, 0, 0, 0.65);
+    position: absolute;
+    left: 0px;
+    right: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+.news-list-title h1{
+    font-size: 90px;
+    text-transform: uppercase;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    color: #fff;
+    font-family: fantasy;
+}
+.news-list-title h6{
+    text-align: center;
+    margin-bottom: 14px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #fff;
+    line-height: 40px;
+}
+.news-details h6{
+    font-size: 11px;
+    text-transform: uppercase;
+    color: #111;
+    margin-bottom: 6px;
+    line-height: normal;
+    margin-bottom: 16px;
+    opacity: .6;
+}
+.news-details h2{
+    font-size: 24px;
+    font-weight: 600;
+    color: #111;
+    line-height: normal;
+    margin-bottom: 16px;
+}
+.news-details h5{
+    font-size: 11px;
+    color: #111111ab;
+    line-height: normal;
+}
+.news-details h5 b{
+    color: #111;
+}
+.news-details p{
+    font-size: 14px;
+    letter-spacing: 0.35px;
+    line-height: 1.4;
+    color: #111111;
+    margin-bottom: 0px;
+    margin-top: 24px;
+    
+}
+.home-news h1{
+    font-size: 38px;
+    font-weight: 600;
+    color: #111;
+    line-height: 50px;
+    margin-bottom: 16px;
+    text-align: center;
+}
+.news-details{
+    padding: 24px 0px 0px;
+}
+.card{
+    border: 0px;
+    background: transparent;
+    padding: 0px 16px;
+    margin-bottom: 24px;
+}
+.home-news{
+    padding: 55px 0px;
+}
+.about-content h1 {
+    font-size: 20px;
+    font-weight: 800;
+    color: #111;
+    line-height: 50px;
+    margin-bottom: 6px;
+    text-align: center;
+    text-transform: uppercase;
+}
+.about-content p{
+    font-size: 14px;
+    letter-spacing: 0.35px;
+    line-height: 1.4;
+    color: #111111;
+    margin-bottom: 16px;
+    margin-top: 10px;
+    text-align: center;
+}
+.about-content img {
+    width: 198px;
+    margin: auto;
+    display: block;
+    margin-bottom: 16px;
+}
+.about-me h6{
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    position: relative;
+}
+.about-me h6::after{
+    content: "";
+    background: #111;
+    position: absolute;
+    right: 71px;
+    top: 7.7px;
+    height: 1.5px;
+    width: 147px;
+}
+.about-me .card{
+    border: 1px solid #11111136;
+    padding: 20px 20px;
+    width: 346px;
+    margin: auto;
+    max-width: 100%;
+}
+.card-catgorylist .btn{
+    border: 1px solid #111;
+    font-size: small;
+    width: fit-content;
+    max-width: 130%;
+    border-radius: 15px;
+}
+.card-catgorylist{
+    display: flex;
+    gap: 15px;
+    margin-top: 24px !important;
+}
+.card-catgorylist ul{
+    padding-left: 0px;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+}
+.card-catgorylist h3{
+    font-size: 20px;
+    font-weight: 600;
+    color: #111;
+    line-height: normal;
+    margin-bottom: 6px;
+}
+@media screen and (min-width:300px) and (max-width:600px) {
+    .news-list-title h1{
+        font-size: 38px;
+    }
+    .news-list-title {
+        height: 420px;
+    }
+    .news-member-list{
+        padding: 16px 0px;
+    }
+    .card{
+        padding: 10px;
+    }
+    .about-me {
+        padding: 0px 12px;
+    }
+    .home-news{
+        padding: 20px 0px 40px;
+    }
+    .about-me h6::after {
+        content: "";
+        background: #111;
+        position: absolute;
+        right: 50px;
+        top: 7.7px;
+        height: 1.5px;
+        width: 147px;
+    }
+}
+@media screen and (min-width:610px) and (max-width:800px) {
+    .about-me h6::after {
+        content: "";
+        background: #111;
+        position: absolute;
+        right: 0px;
+        top: 8px;
+        left: 86px;
+        height: 1.5px;
+        width: 167px;
+    }
+}

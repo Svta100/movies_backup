@@ -1,0 +1,7 @@
+.section-error{
+    background: url(../../../public/assest/404-error-page-svg-animation.gif);
+    height: 100vh;
+    background-size:cover;
+    background-position: center center;
+
+}
